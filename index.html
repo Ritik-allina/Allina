@@ -3,779 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ALLINA — Illuminating Progress, Empowering Growth</title>
-<meta name="description" content="Allina is an EPC company building the infrastructure of modern India — smart streetlighting, IoT-enabled networks and the foundations of tomorrow's smart cities.">
+<title>ALLINA — Lighting · Solar · EPC</title>
+<meta name="description" content="Allina is a lighting and solar EPC partner to state and municipal governments — supplier of 3 lakh+ streetlights and 8,000+ CCMS panels into Haryana, and principal EPC contractor on a ₹100 cr Urban Local Body programme in Rajasthan.">
 <link rel="icon" type="image/svg+xml" href="assets/allina-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* =====================================================================
-   ALLINA — corporate site, single file
-   Palette: deep navy + platinum/silver, warm cream alt
-   Type:    Cormorant Garamond display, Inter body
-   ===================================================================== */
-
-:root{
-  --navy-950:#040A1F;     /* deepest, behind hero */
-  --navy-900:#06153A;     /* brand primary */
-  --navy-800:#0B1D4A;
-  --navy-700:#142A5C;
-  --navy-600:#1F3A75;
-  --line:rgba(200,203,208,.18);
-  --line-strong:rgba(200,203,208,.32);
-  --platinum:#C8CBD0;     /* primary accent */
-  --platinum-bright:#E5E7EB;
-  --steel:#7C8BA8;        /* muted blue-grey for body on dark */
-  --text-on-dark:#EDEEF2;
-  --text-muted-on-dark:#9AA3B5;
-  --cream:#F5F2EC;        /* warm off-white alt */
-  --cream-alt:#EDE8DD;
-  --ink:#0E1628;          /* text on light */
-  --ink-soft:#46506A;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  font-weight:400;
-  font-size:16px;
-  line-height:1.6;
-  color:var(--text-on-dark);
-  background:var(--navy-950);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-
-/* ---------- typography ---------- */
-.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.eyebrow{
-  font-family:'Inter',sans-serif;font-size:11px;font-weight:500;
-  letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);
-  display:inline-flex;align-items:center;gap:14px;
-}
-.eyebrow::before{content:"";width:36px;height:1px;background:var(--platinum);display:inline-block}
-h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.06}
-h1{font-size:clamp(48px,7.5vw,108px)}
-h2{font-size:clamp(36px,4.6vw,64px);line-height:1.08}
-h3{font-size:clamp(22px,2vw,30px);line-height:1.2}
-p{color:var(--steel);font-size:17px;line-height:1.75;font-weight:300}
-a{color:inherit;text-decoration:none}
-.italic{font-style:italic;color:var(--platinum-bright)}
-
-/* ---------- layout ---------- */
-.container{width:min(1320px,92vw);margin:0 auto}
-.section{padding:140px 0;position:relative}
-.section-light{background:var(--cream);color:var(--ink)}
-.section-light p{color:var(--ink-soft)}
-.section-light .eyebrow{color:#6B5A3F}
-.section-light .eyebrow::before{background:#6B5A3F}
-.divider{width:100%;height:1px;background:var(--line)}
-@media(max-width:840px){.section{padding:90px 0}}
-
-/* ---------- nav ---------- */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  padding:22px 0;
-  transition:background .35s ease,padding .35s ease,border-color .35s ease;
-  border-bottom:1px solid transparent;
-}
-.nav.scrolled{
-  background:rgba(245,242,236,.94);
-  backdrop-filter:saturate(140%) blur(14px);
-  -webkit-backdrop-filter:saturate(140%) blur(14px);
-  padding:10px 0;
-  border-bottom-color:rgba(14,22,40,.08);
-  box-shadow:0 1px 0 rgba(14,22,40,.04);
-}
-.nav.scrolled .brand,
-.nav.scrolled .brand .mark,
-.nav.scrolled .brand .name{color:var(--ink)}
-.nav.scrolled .nav-links a{color:var(--ink-soft)}
-.nav.scrolled .nav-links a:hover{color:var(--ink)}
-.nav.scrolled .nav-links a::after{background:var(--ink)}
-.nav.scrolled .menu-toggle{color:var(--ink)}
-.nav-row{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--platinum-bright);transition:color .35s ease}
-.brand .mark{width:28px;height:38px;color:var(--platinum-bright);transition:color .35s ease}
-.brand .mark svg{width:100%;height:100%;display:block}
-.brand .name{
-  font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:500;
-  letter-spacing:.42em;color:var(--platinum-bright);line-height:1;
-  transition:color .35s ease;
-}
-.nav-links{display:flex;gap:38px;align-items:center}
-.nav-links a{
-  font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--text-muted-on-dark);
-  position:relative;padding:6px 0;transition:color .25s ease;
-}
-.nav-links a:hover{color:var(--platinum-bright)}
-.nav-links a::after{
-  content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--platinum);
-  transition:width .3s ease;
-}
-.nav-links a:hover::after{width:100%}
-.nav-cta{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:10px 22px;border:1px solid var(--line-strong);border-radius:2px;
-  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--platinum-bright);
-  transition:background .25s ease,border-color .25s ease;
-}
-.nav-cta:hover{background:rgba(200,203,208,.08);border-color:var(--platinum)}
-.menu-toggle{display:none;background:none;border:0;color:var(--platinum-bright);cursor:pointer;padding:8px}
-@media(max-width:900px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
-    background:var(--navy-900);padding:24px 5vw;gap:20px;border-top:1px solid var(--line)}
-  .nav-links.open{display:flex}
-  .nav-cta{display:none}
-  .menu-toggle{display:block}
-}
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative;min-height:100vh;display:flex;align-items:flex-end;
-  padding:140px 0 100px;overflow:hidden;
-  background:
-    radial-gradient(ellipse at center top,rgba(11,29,74,.6),var(--navy-950) 60%);
-}
-.hero-bg{display:none}
-.hero-grid{display:none}
-.hero-inner{position:relative;z-index:2;width:min(1320px,92vw);margin:0 auto}
-.hero-layout{
-  display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:center;
-}
-.hero-copy{display:flex;flex-direction:column;gap:36px}
-.hero h1{
-  color:var(--text-on-dark);max-width:14ch;
-  font-weight:300;margin:0;
-}
-.hero h1 .accent{color:var(--platinum-bright);font-style:italic;font-weight:400}
-.hero-tag{
-  margin-top:18px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;
-  color:var(--platinum);font-weight:500;
-}
-.hero-lede{max-width:480px;color:var(--text-muted-on-dark);font-size:17px;line-height:1.7;margin:0}
-.hero-cta{display:flex;gap:18px;flex-wrap:wrap}
-
-/* Chairman card on hero right */
-.hero-chairman{
-  background:linear-gradient(180deg,rgba(11,29,74,.55),rgba(6,21,58,.7));
-  border:1px solid var(--line-strong);
-  padding:0;overflow:hidden;display:flex;flex-direction:column;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.hero-chairman .hc-photo{
-  width:100%;aspect-ratio:1/1.1;overflow:hidden;
-  background:linear-gradient(135deg,#142A5C,#06153A);
-  position:relative;
-}
-.hero-chairman .hc-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
-  filter:saturate(.95) contrast(1.02);
-}
-.hero-chairman.no-img .hc-photo{display:flex;align-items:center;justify-content:center}
-.hero-chairman.no-img .hc-photo::after{
-  content:"BSR";font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--platinum);font-weight:300;letter-spacing:.05em;
-}
-.hero-chairman .hc-body{padding:28px 30px 32px}
-.hero-chairman .hc-tag{
-  font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);font-weight:500;
-  display:inline-block;margin-bottom:18px;
-}
-.hero-chairman .hc-tag::before{content:"";display:inline-block;width:24px;height:1px;background:var(--platinum);vertical-align:middle;margin-right:12px}
-.hero-chairman .hc-quote{
-  font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.35;color:var(--platinum-bright);
-  font-weight:400;margin:0 0 22px 0;letter-spacing:-.005em;font-style:normal;
-}
-.hero-chairman .hc-quote em{font-style:italic;color:#fff}
-.hero-chairman .hc-attr{display:flex;flex-direction:column;gap:4px;padding-top:18px;border-top:1px solid var(--line)}
-.hero-chairman .hc-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--platinum-bright);font-weight:500;letter-spacing:.02em}
-.hero-chairman .hc-role{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);font-weight:500}
-.btn-primary,.btn-ghost{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:18px 30px;font-size:12px;letter-spacing:.22em;
-  text-transform:uppercase;font-weight:500;border-radius:2px;
-  transition:transform .25s ease,background .25s ease,color .25s ease;
-}
-.btn-primary{background:var(--platinum-bright);color:var(--navy-900)}
-.btn-primary:hover{background:#fff;transform:translateY(-2px)}
-.btn-ghost{border:1px solid var(--line-strong);color:var(--platinum-bright)}
-.btn-ghost:hover{border-color:var(--platinum);background:rgba(200,203,208,.06)}
-.arrow{width:18px;height:1px;background:currentColor;position:relative}
-.arrow::after{
-  content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;
-  border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);
-}
-/* hero corner labels */
-.hero-corners{position:absolute;inset:0;z-index:2;pointer-events:none}
-.hero-corner{
-  position:absolute;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--text-muted-on-dark);font-weight:500;
-}
-.hero-corner.tl{top:120px;left:5vw;display:flex;align-items:center;gap:12px}
-.hero-corner.tl::before{content:"";width:8px;height:8px;border:1px solid var(--platinum);border-radius:50%}
-.hero-corner.tr{top:120px;right:5vw}
-@media(max-width:1024px){
-  .hero-layout{grid-template-columns:1fr;gap:48px}
-  .hero-chairman{max-width:420px;margin:0 auto}
-}
-@media(max-width:900px){
-  .hero{padding:120px 0 80px}
-  .hero-chairman .hc-photo{aspect-ratio:1/1}
-}
-
-/* ---------- marquee strip ---------- */
-.strip{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--navy-900);overflow:hidden;
-}
-.strip-track{
-  display:flex;gap:80px;padding:26px 0;white-space:nowrap;
-  animation:scroll 40s linear infinite;align-items:center;
-}
-.strip-item{
-  font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);
-  display:inline-flex;align-items:center;gap:80px;font-weight:500;
-}
-.strip-item::after{content:"◆";color:var(--platinum);font-size:8px}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ---------- section heading ---------- */
-.section-head{display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:90px;align-items:end}
-.section-head h2{max-width:14ch}
-.section-head .lede{max-width:48ch}
-@media(max-width:900px){.section-head{grid-template-columns:1fr;gap:32px;margin-bottom:60px}}
-
-/* ---------- about ---------- */
-.about{background:linear-gradient(180deg,var(--navy-950),var(--navy-900))}
-.mv-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;
-  margin-top:90px;border:1px solid var(--line);
-}
-.mv-cell{padding:48px 44px;border-right:1px solid var(--line);position:relative}
-.mv-cell:last-child{border-right:0}
-.mv-cell h4{
-  font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--platinum);font-weight:500;margin-bottom:24px;
-}
-.mv-cell h4::before{content:"";display:inline-block;width:24px;height:1px;background:var(--platinum);margin-right:14px;vertical-align:middle}
-.mv-cell .body{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;line-height:1.4;color:var(--platinum-bright);letter-spacing:-.005em}
-@media(max-width:900px){
-  .mv-grid{grid-template-columns:1fr}
-  .mv-cell{border-right:0;border-bottom:1px solid var(--line);padding:36px 28px}
-  .mv-cell:last-child{border-bottom:0}
-  .mv-cell .body{font-size:20px}
-}
-.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:120px;align-items:start}
-.about-image{
-  position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;
-  background:
-    radial-gradient(ellipse 60% 40% at 50% 18%,rgba(232,234,237,.18),transparent 60%),
-    linear-gradient(180deg,#0A1B3D 0%,#06153A 60%,#040A1F 100%);
-  border:1px solid var(--line);
-}
-.about-image .scene{position:absolute;inset:0;width:100%;height:100%;color:var(--platinum);opacity:.55}
-.about-image .scene.bright{color:var(--platinum-bright);opacity:.9}
-.about-image::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 30%,rgba(6,21,58,.7) 100%);
-  pointer-events:none;
-}
-.about-image .grid-bg{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse 80% 70% at 50% 60%,black,transparent 70%);
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 60%,black,transparent 70%);
-  opacity:.6;
-}
-.about-image .badge{
-  position:absolute;left:24px;bottom:24px;
-  padding:14px 22px;background:rgba(6,21,58,.75);border:1px solid var(--line-strong);
-  font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum-bright);
-  z-index:1;backdrop-filter:blur(8px);
-}
-.about-copy h2{margin-bottom:36px}
-.about-copy h2 em{font-style:italic;color:var(--platinum-bright)}
-.about-copy p+p{margin-top:22px}
-.about-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
-  margin-top:64px;border-top:1px solid var(--line);
-}
-.about-stat{padding:32px 24px 0 0;border-right:1px solid var(--line)}
-.about-stat:last-child{border-right:0;padding-right:0}
-.about-stat .num{
-  font-family:'Cormorant Garamond',serif;font-size:54px;color:var(--platinum-bright);
-  font-weight:300;letter-spacing:-.02em;line-height:1;
-}
-.about-stat .num small{font-size:24px;vertical-align:top;margin-left:4px;color:var(--platinum)}
-.about-stat .lbl{
-  margin-top:14px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-muted-on-dark);
-}
-@media(max-width:900px){
-  .about-grid{grid-template-columns:1fr;gap:48px}
-  .about-stats{grid-template-columns:1fr;gap:0}
-  .about-stat{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .about-stat:last-child{border-bottom:0}
-}
-
-/* ---------- case studies slider (inside About) ---------- */
-.cs-block{
-  margin-top:90px;padding:56px 0 0;border-top:1px solid var(--line);
-}
-.cs-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:18px;margin-bottom:36px}
-.cs-head .eyebrow{color:var(--platinum)}
-.cs-head .cs-counter{font-size:11px;letter-spacing:.3em;color:var(--text-muted-on-dark);text-transform:uppercase}
-.cs-stage{position:relative;height:380px;border:1px solid var(--line);overflow:hidden;background:var(--navy-900)}
-.cs-slide{
-  position:absolute;inset:0;display:grid;grid-template-columns:1.4fr 1fr;
-  opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 1.2s ease;
-  pointer-events:none;
-}
-.cs-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
-.cs-art{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#0A1B3D 0%,#06153A 50%,#040A1F 100%);
-  border-right:1px solid var(--line);
-}
-.cs-art::before{
-  content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:42px 42px;opacity:.4;
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,black,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,black,transparent 75%);
-}
-.cs-art svg{position:absolute;inset:0;width:100%;height:100%;color:var(--platinum);opacity:.85}
-.cs-info{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.cs-info .city{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--platinum-bright);line-height:1;font-weight:300;letter-spacing:-.01em}
-.cs-info .ttl{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);font-weight:500}
-.cs-info p{font-size:14px;color:var(--text-muted-on-dark);line-height:1.7;max-width:38ch}
-.cs-info .meta{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-muted-on-dark);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.cs-dots{display:flex;gap:12px;justify-content:center;margin-top:28px}
-.cs-dot{
-  width:30px;height:2px;background:rgba(200,203,208,.25);border:0;cursor:pointer;
-  transition:background .25s ease;padding:0;
-}
-.cs-dot.active{background:var(--platinum-bright)}
-@media(max-width:900px){
-  .cs-stage{height:auto;min-height:520px}
-  .cs-slide{grid-template-columns:1fr;grid-template-rows:200px 1fr}
-  .cs-art{border-right:0;border-bottom:1px solid var(--line)}
-  .cs-info{padding:32px 24px}
-  .cs-info .city{font-size:36px}
-}
-
-/* ---------- metrics section ---------- */
-.metrics{
-  background:linear-gradient(180deg,var(--navy-900),var(--navy-950));
-  padding:120px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-}
-.metrics-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:24px;margin-bottom:64px}
-.metrics-head h2{font-size:clamp(32px,3.6vw,52px);max-width:18ch}
-.metrics-head .group-tabs{display:flex;gap:8px}
-.metrics-head .group-tab{
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  padding:10px 18px;border:1px solid var(--line-strong);background:transparent;
-  color:var(--text-muted-on-dark);cursor:pointer;font-family:inherit;font-weight:500;
-  border-radius:2px;transition:all .25s ease;
-}
-.metrics-head .group-tab.active{background:var(--platinum-bright);color:var(--navy-900);border-color:var(--platinum-bright)}
-.metrics-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-  border:1px solid var(--line);
-}
-.metrics-grid.climate{grid-template-columns:repeat(2,1fr)}
-.met-cell{
-  padding:48px 36px;border-right:1px solid var(--line);
-  display:flex;flex-direction:column;gap:14px;
-}
-.met-cell:last-child{border-right:0}
-.met-cell .n{
-  font-family:'Cormorant Garamond',serif;font-size:84px;color:var(--platinum-bright);
-  font-weight:300;letter-spacing:-.02em;line-height:.95;
-}
-.met-cell .unit{font-size:24px;color:var(--platinum);margin-left:4px;vertical-align:top;font-family:'Cormorant Garamond',serif}
-.met-cell .l{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);font-weight:500;margin-top:6px}
-.metrics-group{display:none}
-.metrics-group.active{display:block}
-@media(max-width:900px){
-  .metrics-grid,.metrics-grid.climate{grid-template-columns:repeat(2,1fr)}
-  .met-cell{padding:32px 20px;border-bottom:1px solid var(--line)}
-  .met-cell:nth-child(2){border-right:0}
-  .met-cell:nth-last-child(-n+2){border-bottom:0}
-  .met-cell .n{font-size:56px}
-  .metrics-head{flex-direction:column;align-items:flex-start}
-}
-
-/* ---------- values 6-block ---------- */
-.values{background:var(--navy-900);position:relative;overflow:hidden}
-.values::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(700px 400px at 100% 0%,rgba(31,58,117,.3),transparent 60%);
-  pointer-events:none;
-}
-.val-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
-  border-top:1px solid var(--line);border-left:1px solid var(--line);
-  position:relative;z-index:1;
-}
-.val-cell{
-  padding:48px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  display:flex;flex-direction:column;gap:18px;transition:background .35s ease;
-}
-.val-cell:hover{background:rgba(31,58,117,.18)}
-.val-cell .num{
-  font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--platinum);
-  letter-spacing:.4em;
-}
-.val-cell h3{
-  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.32em;
-  text-transform:uppercase;color:var(--platinum-bright);
-}
-.val-cell p{font-size:14px;color:var(--text-muted-on-dark);line-height:1.7;font-weight:300}
-@media(max-width:900px){
-  .val-grid{grid-template-columns:1fr}
-}
-
-/* ---------- sustainability slim block ---------- */
-.sus{background:var(--cream);color:var(--ink);padding:120px 0;border-top:1px solid rgba(14,22,40,.08)}
-.sus p{color:var(--ink-soft)}
-.sus .eyebrow{color:#6B5A3F}
-.sus .eyebrow::before{background:#6B5A3F}
-.sus-head{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;margin-bottom:64px;align-items:end}
-.sus-head h2{color:var(--ink);max-width:18ch}
-.sus-head h2 em{font-style:italic;color:#6B5A3F}
-.sus-head .lede{max-width:52ch;font-size:17px;line-height:1.75;color:var(--ink-soft)}
-.sus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(14,22,40,.12)}
-.sus-cell{padding:40px 32px;border-right:1px solid rgba(14,22,40,.12);display:flex;flex-direction:column;gap:14px}
-.sus-cell:last-child{border-right:0}
-.sus-cell .num{font-family:'Cormorant Garamond',serif;font-size:14px;color:#6B5A3F;letter-spacing:.4em}
-.sus-cell h3{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
-.sus-cell p{font-size:14px;color:var(--ink-soft);line-height:1.7;font-weight:300}
-@media(max-width:900px){
-  .sus-head{grid-template-columns:1fr;gap:24px}
-  .sus-grid{grid-template-columns:1fr}
-  .sus-cell{border-right:0;border-bottom:1px solid rgba(14,22,40,.12)}
-  .sus-cell:last-child{border-bottom:0}
-}
-
-/* ---------- journey timeline ---------- */
-.journey{background:var(--navy-900);position:relative;overflow:hidden;padding:140px 0 120px}
-.journey::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(800px 500px at 50% 0%,rgba(31,58,117,.3),transparent 60%);
-  pointer-events:none;
-}
-.journey .timeline{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;position:relative;
-}
-.journey .timeline::before{
-  content:"";position:absolute;left:5%;right:5%;top:42px;height:1px;background:var(--line);
-}
-.journey .step{
-  padding:0 24px 0 0;position:relative;
-}
-.journey .step .dot{
-  width:14px;height:14px;border-radius:50%;border:1px solid var(--platinum);
-  background:var(--navy-900);position:relative;z-index:1;margin-bottom:34px;margin-left:2px;
-  display:flex;align-items:center;justify-content:center;
-}
-.journey .step .dot::after{
-  content:"";width:6px;height:6px;border-radius:50%;background:var(--platinum-bright);
-}
-.journey .step.muted .dot{border-color:var(--text-muted-on-dark)}
-.journey .step.muted .dot::after{background:transparent;border:1px solid var(--text-muted-on-dark);width:4px;height:4px}
-.journey .step .year{
-  font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--platinum-bright);
-  letter-spacing:-.01em;line-height:1;font-weight:300;margin-bottom:14px;
-}
-.journey .step .ttl{
-  font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);
-  font-weight:500;margin-bottom:14px;
-}
-.journey .step.muted .ttl{color:var(--text-muted-on-dark)}
-.journey .step p{font-size:14px;color:var(--text-muted-on-dark);line-height:1.65;font-weight:300}
-@media(max-width:900px){
-  .journey .timeline{grid-template-columns:1fr;gap:40px}
-  .journey .timeline::before{display:none}
-  .journey .step{padding:0;display:grid;grid-template-columns:60px 1fr;gap:20px;align-items:start}
-  .journey .step .dot{margin-bottom:0}
-  .journey .step .content{grid-column:2}
-}
-
-
-/* ---------- services ---------- */
-.services{background:var(--navy-950)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
-.svc{
-  padding:48px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  position:relative;transition:background .35s ease;
-  display:flex;flex-direction:column;gap:20px;min-height:320px;
-}
-.svc:nth-child(3n){border-right:0}
-.svc:nth-last-child(-n+3){border-bottom:0}
-.svc.tall{grid-column:span 2}
-.svc:hover{background:rgba(31,58,117,.18)}
-.svc ul{list-style:none;margin-top:auto;padding:0}
-.svc ul li{font-size:13px;color:var(--text-muted-on-dark);padding:10px 0;border-top:1px solid var(--line);font-weight:300}
-.svc ul li::before{content:"— ";color:var(--platinum);margin-right:6px}
-.svc ul li .li-ttl{display:inline;color:var(--platinum-bright);font-weight:400}
-.svc ul li .li-desc{display:block;color:var(--text-muted-on-dark);font-size:12px;line-height:1.55;margin-top:4px;padding-left:18px;font-weight:300}
-.svc .num{
-  font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--platinum);
-  letter-spacing:.4em;
-}
-.svc h3{color:var(--platinum-bright);max-width:18ch}
-.svc p{font-size:15px;color:var(--text-muted-on-dark)}
-.svc .more{
-  margin-top:auto;display:inline-flex;align-items:center;gap:14px;
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--platinum);font-weight:500;
-}
-@media(max-width:900px){
-  .svc-grid{grid-template-columns:1fr}
-  .svc,.svc.tall{grid-column:span 1;border-right:0;padding:36px 24px;min-height:auto}
-  .svc:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
-  .svc:last-child{border-bottom:0}
-}
-
-/* ---------- sectors ---------- */
-.sectors{
-  background:linear-gradient(180deg,var(--navy-950) 0%,var(--navy-900) 60%,var(--navy-950) 100%);
-}
-.sec-row{
-  display:grid;grid-template-columns:80px 1fr 200px 360px;gap:40px;
-  padding:42px 0;border-top:1px solid var(--line);align-items:center;
-  transition:background .35s ease;cursor:pointer;
-}
-.sec-row:last-child{border-bottom:1px solid var(--line)}
-.sec-row:hover{background:rgba(31,58,117,.12)}
-.sec-row .idx{
-  font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--platinum);letter-spacing:.3em;
-}
-.sec-row .ttl{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--platinum-bright);font-weight:400;line-height:1.1}
-.sec-row .meta{
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);
-}
-.sec-row .meta .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--platinum);margin-right:10px;vertical-align:middle}
-.sec-row .meta.future .dot{background:transparent;border:1px solid var(--platinum)}
-.sec-row .desc{color:var(--text-muted-on-dark);font-size:14px;line-height:1.6;font-weight:300}
-@media(max-width:900px){
-  .sec-row{grid-template-columns:1fr;gap:14px;padding:30px 0}
-  .sec-row .desc{font-size:14px}
-}
-
-/* ---------- projects ---------- */
-.projects{background:var(--cream);color:var(--ink)}
-.projects p{color:var(--ink-soft)}
-.projects .eyebrow{color:#6B5A3F}
-.projects .eyebrow::before{background:#6B5A3F}
-.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.proj{
-  position:relative;overflow:hidden;border-radius:2px;
-  aspect-ratio:4/3;
-  background:linear-gradient(135deg,#0A1B3D 0%,#06153A 50%,#040A1F 100%);
-  border:1px solid var(--line);
-}
-.proj.lg{grid-column:span 7;aspect-ratio:16/10}
-.proj.md{grid-column:span 5;aspect-ratio:16/12}
-.proj.sm{grid-column:span 4;aspect-ratio:5/4}
-.proj .gridline{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:36px 36px;
-  opacity:.4;
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 60%,black,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 60%,black,transparent 75%);
-}
-.proj .vis{
-  position:absolute;inset:0;width:100%;height:100%;color:var(--platinum);opacity:.7;
-  transition:transform 1.2s cubic-bezier(.25,1,.3,1),opacity .6s ease;
-}
-.proj:hover .vis{transform:scale(1.04);opacity:.95}
-.proj::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 35%,rgba(4,10,31,.92) 100%);
-  pointer-events:none;
-}
-.proj .info{
-  position:absolute;left:32px;right:32px;bottom:28px;z-index:2;color:#fff;
-}
-.proj .info .tag{
-  display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--platinum-bright);margin-bottom:14px;font-weight:500;
-}
-.proj .info h3{color:#fff;margin-bottom:8px;font-size:24px;font-weight:500}
-.proj .info .loc{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500}
-.proj.lg .info h3{font-size:32px}
-@media(max-width:900px){
-  .proj-grid{grid-template-columns:1fr}
-  .proj.lg,.proj.md,.proj.sm{grid-column:span 1;aspect-ratio:4/3}
-}
-
-/* big numbers row */
-.numbers{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-  margin-top:90px;border-top:1px solid rgba(14,22,40,.15);border-bottom:1px solid rgba(14,22,40,.15);
-}
-.num-cell{padding:42px 36px;border-right:1px solid rgba(14,22,40,.15)}
-.num-cell:last-child{border-right:0}
-.num-cell .n{
-  font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;line-height:1;
-  color:var(--ink);letter-spacing:-.03em;
-}
-.num-cell .n small{font-size:28px;color:#6B5A3F;margin-left:6px;vertical-align:top}
-.num-cell .l{margin-top:18px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
-@media(max-width:900px){
-  .numbers{grid-template-columns:repeat(2,1fr)}
-  .num-cell{padding:28px 16px}
-  .num-cell:nth-child(2){border-right:0}
-  .num-cell:nth-child(-n+2){border-bottom:1px solid rgba(14,22,40,.15)}
-  .num-cell .n{font-size:52px}
-}
-
-/* ---------- project filter chips ---------- */
-.proj-filter{
-  display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px 0;align-items:center;
-}
-.proj-filter .chip{
-  font-family:'Inter',sans-serif;font-size:11px;font-weight:500;
-  letter-spacing:.28em;text-transform:uppercase;color:#6B5A3F;
-  padding:10px 18px;border:1px solid rgba(107,90,63,.4);background:transparent;
-  cursor:pointer;border-radius:999px;transition:all .25s ease;
-}
-.proj-filter .chip:hover{border-color:#6B5A3F;color:var(--ink)}
-.proj-filter .chip.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.proj.hidden{display:none}
-
-/* ---------- leadership ---------- */
-.leadership{background:linear-gradient(180deg,var(--navy-900),var(--navy-950))}
-.leader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.leader{
-  border:1px solid var(--line);padding:0;overflow:hidden;
-  display:flex;flex-direction:column;
-  transition:border-color .3s ease,background .3s ease,transform .35s ease;
-  background:rgba(11,29,74,.25);
-}
-.leader:hover{border-color:var(--platinum);background:rgba(31,58,117,.28);transform:translateY(-4px)}
-.leader .photo{
-  width:100%;aspect-ratio:4/5;overflow:hidden;
-  background:linear-gradient(135deg,var(--navy-700),var(--navy-600));
-  position:relative;border-bottom:1px solid var(--line);
-}
-.leader .photo img{
-  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
-  filter:saturate(.96) contrast(1.02);
-}
-.leader.no-img .photo{display:flex;align-items:center;justify-content:center}
-.leader.no-img .photo::after{
-  content:attr(data-initials);
-  font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--platinum);font-weight:300;letter-spacing:.05em;
-}
-.leader-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
-.leader h3{color:var(--platinum-bright);font-size:24px;line-height:1.2;margin:0}
-.leader .role{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--platinum);font-weight:500}
-.leader .credential{
-  font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);
-  font-weight:500;padding-top:12px;margin-top:auto;border-top:1px solid var(--line);
-}
-.leader p{font-size:14px;color:var(--text-muted-on-dark);line-height:1.7;margin:0;font-weight:300}
-@media(max-width:900px){.leader-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
-
-/* ---------- contact ---------- */
-.contact{background:var(--navy-950);position:relative;overflow:hidden}
-.contact::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 20% 30%,rgba(31,58,117,.4),transparent 50%);
-  pointer-events:none;
-}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;position:relative;z-index:1}
-.contact h2{max-width:14ch;margin-bottom:30px}
-.contact h2 em{font-style:italic;color:var(--platinum-bright)}
-.contact-info{display:flex;flex-direction:column;gap:32px;margin-top:48px}
-.contact-row{
-  display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;
-  padding-bottom:22px;border-bottom:1px solid var(--line);
-}
-.contact-row .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);font-weight:500;padding-top:4px}
-.contact-row .v{color:var(--platinum-bright);font-size:17px;font-weight:300}
-.contact-row .v a:hover{color:#fff}
-.form{display:flex;flex-direction:column;gap:22px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.form label{
-  display:flex;flex-direction:column;gap:8px;
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted-on-dark);font-weight:500;
-}
-.form input,.form textarea,.form select{
-  width:100%;padding:14px 0;background:transparent;border:0;border-bottom:1px solid var(--line);
-  color:var(--platinum-bright);font-family:'Inter',sans-serif;font-size:16px;outline:none;
-  transition:border-color .25s ease;font-weight:300;
-}
-.form input::placeholder,.form textarea::placeholder{color:var(--text-muted-on-dark);opacity:.6}
-.form input:focus,.form textarea:focus,.form select:focus{border-bottom-color:var(--platinum)}
-.form textarea{min-height:96px;resize:vertical;font-family:'Inter',sans-serif}
-.form button{
-  margin-top:18px;align-self:flex-start;
-  padding:18px 36px;background:var(--platinum-bright);color:var(--navy-900);
-  border:0;cursor:pointer;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
-  border-radius:2px;transition:transform .2s ease,background .2s ease;
-}
-.form button:hover{background:#fff;transform:translateY(-2px)}
-@media(max-width:900px){
-  .contact-inner{grid-template-columns:1fr;gap:60px}
-  .form .row{grid-template-columns:1fr}
-  .contact-row{grid-template-columns:1fr;gap:6px}
-}
-
-/* ---------- footer ---------- */
-.footer{background:var(--navy-950);padding:80px 0 40px;border-top:1px solid var(--line)}
-.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px}
-.foot-brand{display:flex;flex-direction:column;gap:18px}
-.foot-brand .lockup{display:flex;align-items:center;gap:14px}
-.foot-brand .lockup .mark{width:30px;height:42px;color:var(--platinum-bright)}
-.foot-brand .lockup .name{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.42em;color:var(--platinum-bright);font-weight:500}
-.foot-brand p{font-size:14px;color:var(--text-muted-on-dark);max-width:36ch}
-.foot-col h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--platinum);margin-bottom:22px;font-weight:500;font-family:'Inter',sans-serif}
-.foot-col ul{list-style:none}
-.foot-col li{margin-bottom:12px}
-.foot-col a{font-size:14px;color:var(--text-muted-on-dark);font-weight:300;transition:color .2s ease}
-.foot-col a:hover{color:var(--platinum-bright)}
-.foot-bottom{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-top:30px;border-top:1px solid var(--line);
-  font-size:12px;color:var(--text-muted-on-dark);letter-spacing:.06em;
-  flex-wrap:wrap;gap:12px;
-}
-.foot-bottom a{color:var(--text-muted-on-dark)}
-.foot-bottom a:hover{color:var(--platinum-bright)}
-@media(max-width:900px){
-  .foot-top{grid-template-columns:1fr 1fr;gap:40px}
-}
-
-/* ---------- reveal animation ---------- */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.25,1,.3,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.reveal.delay-1{transition-delay:.08s}
-.reveal.delay-2{transition-delay:.16s}
-.reveal.delay-3{transition-delay:.24s}
-
-/* ---------- selection / focus polish ---------- */
-::selection{background:var(--platinum);color:var(--navy-900)}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <!-- =============== NAV =============== -->
 <nav class="nav" id="nav">
   <div class="container nav-row">
-    <a href="#top" class="brand" aria-label="Allina home">
+    <a href="index.html" class="brand" aria-label="Allina home">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 1300 2000" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
           <path d="M959.54,1151.06l0-366.9l54.44,0l5.27-15c.12-.32.57-1.48,1.29-3.13c2.55-5.86,8.7-18.27,18.5-29.87 c6.76-8.06,15.18-15.74,25.12-21.25c10.04-5.53,21.4-9.08,35.83-9.12l6.52-.01v-44.25h-37.03l91.06-312.22h18.27 c1.11.04,2.51.18,4.25.19c1.93,0,3.81-.08,5.64-.19h36.45v-44.26h-45.88c-6.49-.39-13.28-1.7-20.04-3.89 c-8.14-2.63-16.25-6.46-23.59-10.89c-14.28-8.59-25.99-21.12-37.27-36.37c-11.28-15.18-21.88-32.92-34.44-50.33 c-13.21-18.25-28.9-34.68-47.6-47.56c-18.68-12.88-40.43-22.06-64.76-25.58c-1.86-.27-3.72-.39-5.58-.59V17.2h-44.26v114.25 c-34.02,6.05-65.83,23.03-89.19,49.66c-16.41,18.8-28.21,39.07-40.04,56.95 c-11.8,17.97-23.49,33.48-38.25,44.67 c-8.52,6.5-18.39,12.28-28.46,16.27c-8.91,3.55-17.98,5.61-26.58,6.04h-56.64v44.26h47.53c1.91.11,3.86.19,5.87.19 c2.07,0,4.1-.08,6.1-.19h16.07l87.68,312.21l-33.47,0v44.25l6.52.01c14.65.04,26.16,3.71,36.31,9.39 c15.04,8.42,26.64,22.12,34.08,33.92 c3.74,5.88,6.46,11.22,8.17,14.95c.86,1.87,1.48,3.34,1.85,4.26 l.4,1.02l.04.12l.03.09l5.15,14.67h70.39l.01,335.7L653.49,935.34V580.85L379.6,745.33l0-40.09v-21.58V437.7h-44.26v245.97 v21.58v66.67L61.51,936.35V1982.8h44.26V961.4l229.58-137.87V1982.8h296.01h0h22.13v-825.07h-.03v-46.52h.03v-6.57V989.48 l261.79,184.53l.01,808.79h323.2v-635.09L959.54,1151.06z M609.23,1247.05v691.5H379.6l0-1141.59l229.63-137.9l0,237.82 l-.03-.03v207.83v59.56v82.8H609.23z M1194.23,1938.54H959.55l-.01-733.32l234.69,165.45V1938.54z M831.8,661.52L744.12,349.3 h163.19v312.21H831.8z M809.48,262.39c12.57-19.17,23.54-37.56,36.35-52.11 c20.6-23.61,51.75-37.2,83.36-37.19h0h.07 c5.32,0,10.64.38,15.93,1.15c17.32,2.54,32.3,8.83,46.04,18.25c13.67,9.4,25.99,22.05,36.83,37.04 c11.07,15.24,21.76,33.14,34.72,50.71c6.28,8.48,13.27,16.89,21.14,24.82H775.79c13.66-13.42,24.23-28.32,33.69-42.64 L809.48,262.39z M1006.92,705.78c-5.83,6.71-10.75,13.43-14.68,19.58 c-3.38,5.33-6.12,10.27-8.28,14.54H874.91 c-4.3-8.47-10.86-19.65-20.29-31.13 c-.82-1-1.76-1.99-2.63-2.99H1006.92z M1023.38,661.52h-71.82V349.3h162.88 L1023.38,661.52z"/>
@@ -784,13 +25,12 @@ a{color:inherit;text-decoration:none}
       <span class="name">ALLINA</span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#sectors">Sectors</a>
-      <a href="#work">Track Record</a>
-      <a href="#sustainability">Sustainability</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#contact">Contact</a>
+      <a href="about.html">About</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="sectors.html">Sectors</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
     </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
@@ -800,19 +40,6 @@ a{color:inherit;text-decoration:none}
 
 <!-- =============== HERO =============== -->
 <header class="hero" id="top">
-  <div class="hero-bg">
-    <span class="photo"></span>
-    <span class="stars"></span>
-    <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1">
-      <!-- distant city silhouette (hero bottom) -->
-      <g opacity=".55">
-        <path d="M0,540 L0,470 L40,470 L40,440 L80,440 L80,460 L120,460 L120,420 L160,420 L160,450 L200,450 L200,430 L240,430 L240,455 L280,455 L280,400 L320,400 L320,440 L360,440 L360,420 L400,420 L400,460 L440,460 L440,425 L480,425 L480,450 L520,450 L520,395 L560,395 L560,435 L600,435 L600,455 L640,455 L640,415 L680,415 L680,440 L720,440 L720,420 L760,420 L760,450 L800,450 L800,400 L840,400 L840,430 L880,430 L880,460 L920,460 L920,420 L960,420 L960,445 L1000,445 L1000,415 L1040,415 L1040,440 L1080,440 L1080,400 L1120,400 L1120,430 L1160,430 L1160,455 L1200,455 L1200,420 L1240,420 L1240,440 L1280,440 L1280,415 L1320,415 L1320,450 L1360,450 L1360,425 L1400,425 L1400,445 L1440,445 L1440,420 L1480,420 L1480,455 L1520,455 L1520,430 L1560,430 L1560,460 L1600,460 L1600,540 Z"/>
-      </g>
-      <!-- horizon line -->
-      <line x1="0" y1="540" x2="1600" y2="540" stroke-width="1.5" opacity=".6"/>
-    </svg>
-  </div>
-  <div class="hero-grid"></div>
   <div class="hero-corners">
     <span class="hero-corner tl">EST &nbsp;·&nbsp; 2016</span>
   </div>
@@ -823,12 +50,11 @@ a{color:inherit;text-decoration:none}
           Building the<br>infrastructure of<br><span class="accent">modern India.</span>
         </h1>
         <p class="hero-lede reveal delay-2">
-          Allina is an EPC company at the centre of India's lighting and urban-infrastructure transformation —
-          delivering smart, IoT-enabled networks that power cities, towns and the communities within them.
+          Allina is an established lighting and solar EPC partner to state and municipal governments — with supply and delivery programmes spanning hundreds of thousands of streetlights, thousands of CCMS panels, and active Urban Local Body contracts across Haryana and Rajasthan.
         </p>
         <div class="hero-cta reveal delay-3">
-          <a href="#about" class="btn-primary">Discover Allina <span class="arrow"></span></a>
-          <a href="#contact" class="btn-ghost">Partner with us</a>
+          <a href="about.html" class="btn-primary">Discover Allina <span class="arrow"></span></a>
+          <a href="contact.html" class="btn-ghost">Partner with us</a>
         </div>
         <div class="hero-tag reveal delay-3">Illuminating Progress &nbsp;·&nbsp; Empowering Growth</div>
       </div>
@@ -854,589 +80,159 @@ a{color:inherit;text-decoration:none}
 <section class="strip" aria-hidden="true">
   <div class="strip-track">
     <span class="strip-item">Smart Streetlighting</span>
-    <span class="strip-item">Renewable Energy</span>
-    <span class="strip-item">Smart Cities</span>
-    <span class="strip-item">EPC Services</span>
-    <span class="strip-item">IoT-Enabled Networks</span>
+    <span class="strip-item">Solar EPC</span>
+    <span class="strip-item">LED Supply</span>
     <span class="strip-item">CCMS &amp; Automation</span>
+    <span class="strip-item">IoT-Enabled Networks</span>
+    <span class="strip-item">Renewable Energy</span>
     <span class="strip-item">GIS Mapping</span>
+    <span class="strip-item">Smart Cities</span>
     <span class="strip-item">Urban Infrastructure</span>
-    <span class="strip-item">Industrial Solutions</span>
-    <!-- duplicate for seamless loop -->
     <span class="strip-item">Smart Streetlighting</span>
-    <span class="strip-item">Renewable Energy</span>
-    <span class="strip-item">Smart Cities</span>
-    <span class="strip-item">EPC Services</span>
-    <span class="strip-item">IoT-Enabled Networks</span>
+    <span class="strip-item">Solar EPC</span>
+    <span class="strip-item">LED Supply</span>
     <span class="strip-item">CCMS &amp; Automation</span>
+    <span class="strip-item">IoT-Enabled Networks</span>
+    <span class="strip-item">Renewable Energy</span>
     <span class="strip-item">GIS Mapping</span>
+    <span class="strip-item">Smart Cities</span>
     <span class="strip-item">Urban Infrastructure</span>
-    <span class="strip-item">Industrial Solutions</span>
   </div>
 </section>
 
-<!-- =============== ABOUT =============== -->
+<!-- =============== ABOUT TEASER =============== -->
 <section class="section about" id="about">
   <div class="container">
-    <div class="reveal">
-      <span class="eyebrow">01 · About Allina</span>
+    <div class="section-head">
+      <div>
+        <div class="reveal"><span class="eyebrow">01 · About Allina</span></div>
+        <h2 class="reveal serif" style="margin-top:24px;max-width:18ch">Supply at scale. <em class="italic">Full-stack EPC today.</em></h2>
+      </div>
+      <p class="lede reveal delay-1">
+        Allina has supplied at scale into India's largest public lighting programmes — over 3 lakh LED streetlights and 8,000 CCMS panels into Haryana's Urban Local Body initiatives. Today, we operate as a full-stack lighting and solar EPC partner, anchored by a ₹100 crore Urban Local Body programme in Rajasthan covering 1 lakh streetlights. Smart cities, urban infrastructure and industrial solutions extend naturally from the networks we already operate.
+      </p>
     </div>
-    <div class="about-grid" style="margin-top:48px">
-      <div class="about-image reveal">
-        <span class="grid-bg"></span>
-        <!-- skyline base -->
-        <svg class="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter">
-          <!-- distant skyline (background) -->
-          <g opacity=".45">
-            <path d="M0,420 L0,360 L18,360 L18,330 L42,330 L42,355 L70,355 L70,300 L96,300 L96,340 L120,340 L120,310 L142,310 L142,345 L165,345 L165,290 L192,290 L192,335 L220,335 L220,305 L246,305 L246,345 L272,345 L272,300 L298,300 L298,340 L324,340 L324,315 L348,315 L348,355 L375,355 L375,330 L400,330 L400,420 Z" fill="rgba(31,58,117,.3)" stroke="none"/>
-          </g>
-          <!-- mid skyline -->
-          <g>
-            <path d="M30,420 L30,300 L70,300 L70,250 L100,250 L100,300 L140,300 L140,260 L180,260 L180,310 L220,310 L220,240 L260,240 L260,290 L300,290 L300,265 L340,265 L340,310 L370,310 L370,420 Z"/>
-            <!-- windows on towers -->
-            <g stroke-width=".7" opacity=".7">
-              <line x1="46" y1="318" x2="58" y2="318"/><line x1="46" y1="332" x2="58" y2="332"/><line x1="46" y1="346" x2="58" y2="346"/><line x1="46" y1="360" x2="58" y2="360"/><line x1="46" y1="374" x2="58" y2="374"/><line x1="46" y1="388" x2="58" y2="388"/>
-              <line x1="118" y1="278" x2="130" y2="278"/><line x1="118" y1="292" x2="130" y2="292"/><line x1="118" y1="306" x2="130" y2="306"/><line x1="118" y1="320" x2="130" y2="320"/><line x1="118" y1="334" x2="130" y2="334"/><line x1="118" y1="348" x2="130" y2="348"/><line x1="118" y1="362" x2="130" y2="362"/><line x1="118" y1="376" x2="130" y2="376"/><line x1="118" y1="390" x2="130" y2="390"/>
-              <line x1="232" y1="258" x2="248" y2="258"/><line x1="232" y1="272" x2="248" y2="272"/><line x1="232" y1="286" x2="248" y2="286"/><line x1="232" y1="300" x2="248" y2="300"/><line x1="232" y1="314" x2="248" y2="314"/><line x1="232" y1="328" x2="248" y2="328"/><line x1="232" y1="342" x2="248" y2="342"/><line x1="232" y1="356" x2="248" y2="356"/><line x1="232" y1="370" x2="248" y2="370"/><line x1="232" y1="384" x2="248" y2="384"/>
-              <line x1="312" y1="282" x2="328" y2="282"/><line x1="312" y1="296" x2="328" y2="296"/><line x1="312" y1="310" x2="328" y2="310"/><line x1="312" y1="324" x2="328" y2="324"/><line x1="312" y1="338" x2="328" y2="338"/><line x1="312" y1="352" x2="328" y2="352"/><line x1="312" y1="366" x2="328" y2="366"/><line x1="312" y1="380" x2="328" y2="380"/>
-            </g>
-          </g>
-          <!-- horizon line -->
-          <line x1="0" y1="420" x2="400" y2="420" stroke-width="1.5"/>
-          <!-- ground hatching -->
-          <g opacity=".25" stroke-width=".6">
-            <line x1="0" y1="438" x2="400" y2="438"/>
-            <line x1="0" y1="456" x2="400" y2="456"/>
-            <line x1="0" y1="474" x2="400" y2="474"/>
-            <line x1="0" y1="492" x2="400" y2="492"/>
-          </g>
-        </svg>
-        <!-- foreground streetlamp (bright) -->
-        <svg class="scene bright" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-          <!-- light glow halo -->
-          <defs>
-            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#E5E7EB" stop-opacity=".55"/>
-              <stop offset="60%" stop-color="#E5E7EB" stop-opacity=".08"/>
-              <stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="320" cy="148" rx="80" ry="60" fill="url(#halo)" stroke="none"/>
-          <!-- pole -->
-          <line x1="320" y1="170" x2="320" y2="420" stroke-width="2"/>
-          <!-- base -->
-          <path d="M306,420 L334,420 L330,412 L310,412 Z"/>
-          <!-- decorative bracket -->
-          <path d="M320,170 L310,162 L306,158 L302,164"/>
-          <!-- lamp arm hanger -->
-          <line x1="320" y1="170" x2="320" y2="158" stroke-width="2"/>
-          <!-- lamp top finial -->
-          <path d="M310,158 L330,158 L327,150 L313,150 Z"/>
-          <!-- lamp body -->
-          <path d="M306,150 L334,150 L340,128 L300,128 Z"/>
-          <!-- lamp roof -->
-          <path d="M298,128 L342,128 L334,114 L306,114 Z"/>
-          <!-- finial top -->
-          <line x1="320" y1="114" x2="320" y2="106" stroke-width="2"/>
-          <circle cx="320" cy="103" r="3"/>
-          <!-- glass cross -->
-          <line x1="320" y1="128" x2="320" y2="150" stroke-width=".8"/>
-          <line x1="306" y1="139" x2="334" y2="139" stroke-width=".8"/>
-        </svg>
-        <span class="badge">A Decade of Engineering Trust</span>
-      </div>
-      <div class="about-copy">
-        <h2 class="reveal serif">From a single LED retrofit, to the <em>infrastructure of a connected India.</em></h2>
-        <p class="reveal delay-1">
-          Allina was founded with a simple mandate — supply LED street lights to government bodies and replace the
-          legacy high-pressure-sodium fixtures that were burning through public energy budgets. Every fixture we
-          replaced cut energy use by 50–70% and gave a town brighter, safer streets to walk on.
-        </p>
-        <p class="reveal delay-2">
-          Today, Allina operates as a full-service EPC partner across Haryana and Rajasthan — supplying, installing,
-          and operating intelligent lighting networks. Our work increasingly integrates IoT controls, GIS mapping
-          and centralized command-and-monitoring systems (CCMS) to make every kilowatt-hour count.
-        </p>
-        <p class="reveal delay-3">
-          Our next chapter is solar. From solar-powered street lights to grid-scale renewable projects, we are
-          building the energy infrastructure of the next decade — and laying the foundations for the smart-city and
-          urban-infrastructure work that follows.
-        </p>
-
-        <div class="about-stats reveal">
-          <div class="about-stat">
-            <div class="num">10<small>+</small></div>
-            <div class="lbl">Years in EPC</div>
-          </div>
-          <div class="about-stat">
-            <div class="num">2</div>
-            <div class="lbl">States Served</div>
-          </div>
-          <div class="about-stat">
-            <div class="num">100<small>%</small></div>
-            <div class="lbl">In-House Execution</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mv-grid">
-      <div class="mv-cell reveal">
-        <h4>Our Mission</h4>
-        <p class="body">To deliver high-quality, energy-efficient lighting and infrastructure solutions that enhance safety, sustainability, and quality of life for the communities we serve — built on engineering excellence and environmental responsibility.</p>
-      </div>
-      <div class="mv-cell reveal delay-1">
-        <h4>Our Vision</h4>
-        <p class="body">To be a leader in delivering innovative, sustainable, reliable solutions across India's energy and urban-infrastructure landscape — growing beyond streetlighting into a multi-industry partner that powers progress.</p>
-      </div>
-    </div>
-
-    <!-- Case Studies slider -->
-    <div class="cs-block reveal">
-      <div class="cs-head">
-        <span class="eyebrow">Our Case Studies</span>
-        <span class="cs-counter">Live deployments across northern India</span>
-      </div>
-      <div class="cs-stage" aria-live="polite">
-        <div class="cs-slide active">
-          <div class="cs-art">
-            <svg viewBox="0 0 600 400" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
-              <g opacity=".5"><path d="M0,320 L0,260 L40,260 L40,230 L90,230 L90,250 L140,250 L140,210 L190,210 L190,240 L240,240 L240,220 L290,220 L290,200 L340,200 L340,230 L390,230 L390,215 L440,215 L440,250 L490,250 L490,225 L540,225 L540,245 L600,245 L600,320 Z"/></g>
-              <line x1="0" y1="320" x2="600" y2="320" stroke-width="1.4"/>
-              <g><line x1="180" y1="170" x2="180" y2="320" stroke-width="1.4"/><path d="M174,170 L186,170 L184,160 L176,160 Z"/><circle cx="180" cy="148" r="3"/></g>
-              <g><line x1="420" y1="180" x2="420" y2="320" stroke-width="1.4"/><path d="M414,180 L426,180 L424,170 L416,170 Z"/><circle cx="420" cy="158" r="3"/></g>
-            </svg>
-          </div>
-          <div class="cs-info">
-            <span class="ttl">Case Study · 01</span>
-            <div class="city serif">Jaipur</div>
-            <p>Solar streetlight rollout and CCMS panel deployment across municipal corridors — IoT-enabled, centrally monitored.</p>
-            <div class="meta">Rajasthan &nbsp;·&nbsp; Active</div>
-          </div>
-        </div>
-
-        <div class="cs-slide">
-          <div class="cs-art">
-            <svg viewBox="0 0 600 400" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
-              <g opacity=".6">
-                <line x1="100" y1="100" x2="300" y2="200"/>
-                <line x1="300" y1="200" x2="500" y2="100"/>
-                <line x1="100" y1="100" x2="200" y2="300"/>
-                <line x1="200" y1="300" x2="300" y2="200"/>
-                <line x1="300" y1="200" x2="400" y2="300"/>
-                <line x1="400" y1="300" x2="500" y2="100"/>
-                <line x1="200" y1="300" x2="400" y2="300"/>
-              </g>
-              <g fill="#06153A" stroke="currentColor" stroke-width="1.4">
-                <circle cx="100" cy="100" r="6"/>
-                <circle cx="300" cy="200" r="10"/>
-                <circle cx="500" cy="100" r="6"/>
-                <circle cx="200" cy="300" r="6"/>
-                <circle cx="400" cy="300" r="6"/>
-              </g>
-              <g opacity=".4"><circle cx="300" cy="200" r="26"/><circle cx="300" cy="200" r="44"/></g>
-            </svg>
-          </div>
-          <div class="cs-info">
-            <span class="ttl">Case Study · 02</span>
-            <div class="city serif">Delhi NCR</div>
-            <p>Pilot smart-lighting clusters with IoT controls and GIS-mapped pole networks — integration with civic command centres.</p>
-            <div class="meta">National Capital Region &nbsp;·&nbsp; Pilot</div>
-          </div>
-        </div>
-
-        <div class="cs-slide">
-          <div class="cs-art">
-            <svg viewBox="0 0 600 400" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
-              <line x1="0" y1="280" x2="600" y2="280" stroke-width="1.4"/>
-              <g opacity=".35"><line x1="0" y1="310" x2="600" y2="310" stroke-width=".6"/><line x1="0" y1="340" x2="600" y2="340" stroke-width=".6"/></g>
-              <g><ellipse cx="120" cy="140" rx="20" ry="12" fill="rgba(229,231,235,.18)" stroke="none"/><line x1="120" y1="152" x2="120" y2="280" stroke-width="1.6"/><path d="M114,140 L126,140 L124,130 L116,130 Z"/></g>
-              <g><ellipse cx="300" cy="120" rx="22" ry="14" fill="rgba(229,231,235,.18)" stroke="none"/><line x1="300" y1="134" x2="300" y2="280" stroke-width="1.6"/><path d="M294,120 L306,120 L304,110 L296,110 Z"/></g>
-              <g><ellipse cx="480" cy="140" rx="20" ry="12" fill="rgba(229,231,235,.18)" stroke="none"/><line x1="480" y1="152" x2="480" y2="280" stroke-width="1.6"/><path d="M474,140 L486,140 L484,130 L476,130 Z"/></g>
-            </svg>
-          </div>
-          <div class="cs-info">
-            <span class="ttl">Case Study · 03</span>
-            <div class="city serif">Gurgaon</div>
-            <p>LED street-lighting EPC programme — full lifecycle from design through commissioning, cutting public-energy costs at scale.</p>
-            <div class="meta">Haryana &nbsp;·&nbsp; Completed</div>
-          </div>
-        </div>
-      </div>
-      <div class="cs-dots">
-        <button class="cs-dot active" aria-label="Jaipur"></button>
-        <button class="cs-dot" aria-label="Delhi NCR"></button>
-        <button class="cs-dot" aria-label="Gurgaon"></button>
-      </div>
+    <div style="text-align:right;margin-top:-30px">
+      <a href="about.html" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);font-weight:500;display:inline-flex;align-items:center;gap:14px">Read the full story <span class="arrow"></span></a>
     </div>
   </div>
 </section>
 
 <!-- =============== METRICS =============== -->
-<section class="metrics" id="metrics">
+<section class="metrics">
   <div class="container">
     <div class="metrics-head">
       <h2 class="reveal serif">Built at <em class="italic">scale.</em> Measured in numbers.</h2>
-      <div class="group-tabs reveal delay-1" role="tablist">
-        <button class="group-tab active" data-group="key" role="tab" aria-selected="true">Key Figures</button>
-        <button class="group-tab" data-group="climate" role="tab" aria-selected="false">Climate Commitment</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-cell reveal">
+        <div class="n"><span data-count="4">0</span><span class="unit">Lakhs+</span></div>
+        <div class="l">Streetlights Deployed</div>
+      </div>
+      <div class="kpi-cell reveal delay-1">
+        <div class="n"><span data-count="8000" data-suffix="+">0</span></div>
+        <div class="l">CCMS Panels Deployed</div>
+      </div>
+      <div class="kpi-cell reveal delay-2">
+        <div class="n">₹<span data-count="170" data-suffix="+">0</span><span class="unit">cr</span></div>
+        <div class="l">Active Programme Value</div>
+      </div>
+      <div class="kpi-cell reveal delay-3">
+        <div class="n"><span data-count="10">0</span></div>
+        <div class="l">Years of Public Infra EPC</div>
       </div>
     </div>
-
-    <div class="metrics-group active" id="met-key">
-      <div class="metrics-grid">
-        <div class="met-cell reveal"><div class="n"><span data-count="1" data-suffix="">0</span><span class="unit">Mn</span></div><div class="l">Streetlights Deployed</div></div>
-        <div class="met-cell reveal delay-1"><div class="n"><span data-count="20" data-suffix="K+">0</span></div><div class="l">CCMS Panels Deployed</div></div>
-        <div class="met-cell reveal delay-2"><div class="n"><span data-count="98" data-suffix="%">0</span></div><div class="l">Uptime of Lights</div></div>
-        <div class="met-cell reveal delay-3"><div class="n"><span data-count="100" data-suffix="%">0</span></div><div class="l">On-Time Completion</div></div>
-      </div>
-    </div>
-
-    <div class="metrics-group" id="met-climate">
-      <div class="metrics-grid climate">
-        <div class="met-cell reveal"><div class="n"><span data-count="45" data-suffix="%">0</span></div><div class="l">Energy Efficiency Gain</div></div>
-        <div class="met-cell reveal delay-1"><div class="n"><span data-count="5" data-suffix="">0</span><span class="unit">Mn Kg</span></div><div class="l">Carbon Emissions Reduced</div></div>
-      </div>
-    </div>
-
     <p class="reveal" style="margin-top:24px;font-size:12px;color:var(--text-muted-on-dark);letter-spacing:.04em">
-      Cumulative metrics across the active EPC and O&amp;M portfolio. Project-level figures available on request.
+      Across active EPC and supply contracts with state and municipal partners.
     </p>
   </div>
 </section>
 
-<!-- =============== JOURNEY =============== -->
-<section class="section journey" id="journey">
+<!-- =============== SECTORS AT A GLANCE =============== -->
+<section class="section sectors">
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="reveal"><span class="eyebrow">02 · Our Journey</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">A decade of work, written in <em class="italic">poles, kilowatts and kilometres.</em></h2>
+        <div class="reveal"><span class="eyebrow">02 · Sectors</span></div>
+        <h2 class="reveal serif" style="margin-top:24px">Lighting, solar, and the <em class="italic">infrastructure of growing cities.</em></h2>
       </div>
       <p class="lede reveal delay-1">
-        Allina's story tracks the same arc as India's lighting industry itself — from sodium-vapour to LED, from
-        analogue to IoT, and now from grid-fed to solar. Each phase has built on the last.
+        Five connected verticals, anchored by lighting and renewable energy and extending into the digital and physical infrastructure of urban India.
       </p>
     </div>
 
-    <div class="timeline">
-      <div class="step reveal">
-        <div class="dot"></div>
-        <div class="content">
-          <div class="year serif">Founded</div>
-          <div class="ttl">LED Retrofits</div>
-          <p>Allina (then Allina Luminaries) began by supplying LED street lights to municipal and government bodies — replacing legacy high-pressure-sodium fixtures and cutting public-energy bills 50–70% per pole.</p>
-        </div>
+    <div class="sec-glance">
+      <div class="sec-card reveal">
+        <span class="idx">I</span>
+        <h3>Streetlighting</h3>
+        <p>LED, solar and smart streetlighting networks for state and municipal partners.</p>
       </div>
-      <div class="step reveal delay-1">
-        <div class="dot"></div>
-        <div class="content">
-          <div class="year serif">Today</div>
-          <div class="ttl">Smart EPC at Scale</div>
-          <p>Full-service EPC across Haryana and Rajasthan — supply, installation, CCMS rollouts, IoT-enabled controls and long-term operations &amp; maintenance for municipal corporations and councils.</p>
-        </div>
-      </div>
-      <div class="step reveal delay-2">
-        <div class="dot"></div>
-        <div class="content">
-          <div class="year serif">Next</div>
-          <div class="ttl">The Solar Transition</div>
-          <p>Solar-powered street lighting at scale, paired with grid-tied solar and storage projects. Renewable energy moves from a complementary capability to a core line of business.</p>
-        </div>
-      </div>
-      <div class="step muted reveal delay-3">
-        <div class="dot"></div>
-        <div class="content">
-          <div class="year serif">Beyond</div>
-          <div class="ttl">Smart Cities &amp; Urban Infra</div>
-          <p>Sensor networks, command-and-control platforms, and the civil &amp; electrical foundations of urban renewal — the connective tissue of cities being built right now.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- =============== SERVICES =============== -->
-<section class="section services" id="services">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="reveal"><span class="eyebrow">03 · What We Do</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">Capabilities engineered for <em class="italic">scale.</em></h2>
-      </div>
-      <p class="lede reveal delay-1">
-        From the first survey to decades of operations and maintenance, Allina delivers end-to-end EPC capabilities
-        across the lifecycle of a lighting and infrastructure project. Four disciplines anchor our practice.
-      </p>
-    </div>
-
-    <div class="svc-grid">
-      <div class="svc reveal">
-        <div class="num">01 — Streetlight Supply</div>
-        <h3 class="serif">Lighting Supply</h3>
-        <p>The original Allina capability — sourcing and supplying high-quality LED, solar and smart streetlights to municipal corporations, councils and public utilities.</p>
-        <ul>
-          <li>LED Streetlights</li>
-          <li>Solar-Powered Streetlights</li>
-          <li>Smart, IoT-Ready Streetlights</li>
-        </ul>
-      </div>
-      <div class="svc reveal delay-1">
-        <div class="num">02 — EPC</div>
-        <h3 class="serif">Engineering, Procurement &amp; Construction</h3>
-        <p>One contract, one accountable partner — from design and procurement through pole erection, trenching, wiring and commissioning.</p>
-        <ul>
-          <li>Optimized Procurement</li>
-          <li>Seamless Construction</li>
-          <li>Quality &amp; Safety Compliance</li>
-        </ul>
-      </div>
-      <div class="svc reveal delay-2">
-        <div class="num">03 — Smart Lighting</div>
-        <h3 class="serif">CCMS, IoT &amp; Automation</h3>
-        <p>Centralized control, real-time telemetry and pole-level visibility — turning a streetlight network into a connected, manageable asset.</p>
-        <ul>
-          <li><span class="li-ttl">CCMS Dashboards</span><span class="li-desc">Remote lighting control via dashboard — track, dim and fix in real time.</span></li>
-          <li><span class="li-ttl">IoT Integration</span><span class="li-desc">Use your smartphone or tablet to tailor brightness, schedules and energy use anytime, anywhere.</span></li>
-          <li><span class="li-ttl">Automation</span><span class="li-desc">Auto-dimming, fault alerts and energy savings without lifting a finger. Analytics show where to save energy and improve service.</span></li>
-        </ul>
-      </div>
-      <div class="svc reveal delay-1">
-        <div class="num">04 — Operations &amp; Maintenance</div>
-        <h3 class="serif">Long-Term O&amp;M</h3>
-        <p>Multi-year contracts that hold network uptime high — through asset tagging, geospatial mapping, and on-site survey teams.</p>
-        <ul>
-          <li><span class="li-ttl">QR-Code Asset Tagging</span><span class="li-desc">Scan. Track. Fix. Every light has a unique code for instant data access.</span></li>
-          <li><span class="li-ttl">GIS Mapping</span><span class="li-desc">Pinpoint every fixture on an interactive map for lightning-fast planning and dispatch.</span></li>
-          <li><span class="li-ttl">Surveys &amp; Inspections</span><span class="li-desc">On-site checks ensure flawless installs and efficient future upkeep — each location meets design and safety standards.</span></li>
-        </ul>
-      </div>
-      <div class="svc tall reveal delay-2">
-        <div class="num">05 — End-to-End</div>
-        <h3 class="serif">Turnkey Delivery</h3>
-        <p>For clients who want a single partner from blueprint to switched-on — Allina bundles supply, installation and after-support into one accountable, turnkey programme. Ideal for municipal-scale rollouts where the buyer needs predictable cost, predictable timeline, and one phone number to call.</p>
-        <ul>
-          <li>Complete Supply · Top-tier LED, poles, hardware</li>
-          <li>Expert Installation · Trenching, erection, wiring, commissioning</li>
-          <li>After-Support · Inspections, repairs &amp; upgrades</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== SECTORS =============== -->
-<section class="section sectors" id="sectors">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="reveal"><span class="eyebrow">04 · Sectors</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">From streetlighting today to <em class="italic">smart cities tomorrow.</em></h2>
-      </div>
-      <p class="lede reveal delay-1">
-        Allina is built around a clear roadmap. The streetlighting practice is our anchor — operationally proven and
-        commercially mature. Renewable energy, smart cities and urban infrastructure are the verticals we are
-        actively building into next.
-      </p>
-    </div>
-
-    <div>
-      <div class="sec-row reveal">
-        <span class="idx">I.</span>
-        <span class="ttl serif">Streetlighting</span>
-        <span class="meta"><span class="dot"></span>Active · Anchor</span>
-        <span class="desc">Smart, IoT-enabled lighting networks across municipal corridors, highways and rural circuits — under EPC and long-tail O&amp;M contracts.</span>
-      </div>
-      <div class="sec-row reveal delay-1">
-        <span class="idx">II.</span>
-        <span class="ttl serif">Renewable Energy</span>
-        <span class="meta future"><span class="dot"></span>Building · 2026</span>
-        <span class="desc">Solar generation and storage projects designed to integrate with smart-lighting and municipal-load backbones across northern India.</span>
-      </div>
-      <div class="sec-row reveal delay-2">
-        <span class="idx">III.</span>
-        <span class="ttl serif">Smart Cities</span>
-        <span class="meta future"><span class="dot"></span>Building · 2026</span>
-        <span class="desc">Sensor networks, command-and-control platforms and citizen services for tier-2 and tier-3 city programmes — delivered with public partners.</span>
-      </div>
-      <div class="sec-row reveal delay-3">
-        <span class="idx">IV.</span>
-        <span class="ttl serif">Urban Infrastructure</span>
-        <span class="meta future"><span class="dot"></span>On the horizon</span>
-        <span class="desc">Civil and electrical infrastructure for urban renewal — signalling, public realm, mobility and the connective tissue of growing cities.</span>
-      </div>
-      <div class="sec-row reveal delay-3">
-        <span class="idx">V.</span>
-        <span class="ttl serif">Industrial Solutions</span>
-        <span class="meta future"><span class="dot"></span>On the horizon</span>
-        <span class="desc">Comprehensive industrial lighting and infrastructure solutions designed to enhance productivity, safety and operational efficiency across diverse industrial environments.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== OUR VALUES =============== -->
-<section class="section values" id="values">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="reveal"><span class="eyebrow">Our Values</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">The principles that <em class="italic">guide every decision.</em></h2>
-      </div>
-      <p class="lede reveal delay-1">
-        At Allina, our values define who we are and shape how we work — with public partners, our teams and the
-        communities we serve. They're the foundation of how we've built the company and how we plan to keep building.
-      </p>
-    </div>
-
-    <div class="val-grid">
-      <div class="val-cell reveal">
-        <span class="num">01</span>
-        <h3>Sustainability</h3>
-        <p>We are committed to environmentally responsible practices, ensuring that our projects contribute to a greener and more sustainable future.</p>
-      </div>
-      <div class="val-cell reveal delay-1">
-        <span class="num">02</span>
-        <h3>Innovation</h3>
-        <p>We embrace new technologies and ideas to deliver smarter, more efficient solutions that meet the evolving needs of our clients and communities.</p>
-      </div>
-      <div class="val-cell reveal delay-2">
-        <span class="num">03</span>
-        <h3>Quality</h3>
-        <p>Excellence is at the heart of everything we do. From the materials we use to the services we provide, we maintain the highest standards of quality.</p>
-      </div>
-      <div class="val-cell reveal">
-        <span class="num">04</span>
-        <h3>Customer Focus</h3>
-        <p>Our clients are at the centre of our operations. We strive to build strong relationships by understanding their needs and exceeding their expectations.</p>
-      </div>
-      <div class="val-cell reveal delay-1">
-        <span class="num">05</span>
-        <h3>Integrity</h3>
-        <p>We operate with transparency, honesty and accountability — fostering trust and respect with our clients, partners and employees.</p>
-      </div>
-      <div class="val-cell reveal delay-2">
-        <span class="num">06</span>
-        <h3>Collaboration</h3>
-        <p>We believe in the power of teamwork and partnerships, working together to achieve shared goals and create lasting value.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== SUSTAINABILITY =============== -->
-<section class="sus" id="sustainability">
-  <div class="container">
-    <div class="sus-head">
-      <div>
-        <div class="reveal"><span class="eyebrow">Our Commitment</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">Building for <em>today.</em> Designed for <em>tomorrow.</em></h2>
-      </div>
-      <p class="lede reveal delay-1">
-        Sustainability is at the core of everything Allina does. From energy-efficient streetlighting to renewable
-        energy projects, our commitment to green practices drives us to innovate and deliver infrastructure that
-        contributes to a sustainable and brighter future.
-      </p>
-    </div>
-
-    <div class="sus-grid">
-      <div class="sus-cell reveal">
-        <span class="num">01</span>
-        <h3>Energy Efficiency</h3>
-        <p>Our streetlight retrofits cut public-energy bills by 50–70% per pole — and the analytics in our smart networks keep that efficiency improving year on year.</p>
-      </div>
-      <div class="sus-cell reveal delay-1">
-        <span class="num">02</span>
+      <div class="sec-card reveal delay-1">
+        <span class="idx">II</span>
         <h3>Renewable Energy</h3>
-        <p>Solar-powered streetlights and grid-scale renewable projects are moving from a complementary capability to a core line of business — by 2026 and beyond.</p>
+        <p>Solar EPC, from streetlighting to grid-tied generation projects.</p>
       </div>
-      <div class="sus-cell reveal delay-2">
-        <span class="num">03</span>
-        <h3>Smart Infrastructure</h3>
-        <p>IoT controls and intelligent systems built into every project — creating connected, efficient and future-ready urban environments.</p>
+      <div class="sec-card reveal delay-2">
+        <span class="idx">III</span>
+        <h3>Smart Cities</h3>
+        <p>Sensor networks, CCMS platforms, and the digital backbone of urban infrastructure.</p>
       </div>
+      <div class="sec-card reveal delay-3">
+        <span class="idx">IV</span>
+        <h3>Urban Infrastructure</h3>
+        <p>Civil and electrical infrastructure for cities being built today.</p>
+      </div>
+      <div class="sec-card reveal delay-3">
+        <span class="idx">V</span>
+        <h3>Industrial Solutions</h3>
+        <p>Lighting and infrastructure for industrial estates and logistics hubs.</p>
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:40px">
+      <a href="sectors.html" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);font-weight:500;display:inline-flex;align-items:center;gap:14px">Explore sectors <span class="arrow"></span></a>
     </div>
   </div>
 </section>
 
-<!-- =============== PROJECTS / TRACK RECORD =============== -->
+<!-- =============== MARQUEE PROJECTS =============== -->
 <section class="section projects" id="work">
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="reveal"><span class="eyebrow">05 · Track Record</span></div>
-        <h2 class="reveal serif" style="margin-top:24px;color:var(--ink)">Built across two states. <em style="font-style:italic;color:#6B5A3F">Counted in poles, kilometres and uptime.</em></h2>
+        <div class="reveal"><span class="eyebrow">03 · Track Record</span></div>
+        <h2 class="reveal serif" style="margin-top:24px;color:var(--ink)">Programmes delivered for <em style="font-style:italic;color:#6B5A3F">India's public bodies.</em></h2>
       </div>
       <p class="lede reveal delay-1">
-        A selection of completed and active projects across Haryana and Rajasthan — under EPC, smart-control and
-        operations contracts with municipal corporations, councils and public utilities. The next entries on this
-        list will sit in solar and renewable energy.
+        Active and completed work for Urban Local Bodies across Haryana and Rajasthan — supply, full-stack EPC and CCMS.
       </p>
     </div>
 
-    <div class="proj-filter reveal" role="tablist" aria-label="Filter projects">
-      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-      <button class="chip" data-filter="ongoing" role="tab" aria-selected="false">Ongoing</button>
-      <button class="chip" data-filter="completed" role="tab" aria-selected="false">Completed</button>
-      <button class="chip" data-filter="pipeline" role="tab" aria-selected="false">Pipeline</button>
-    </div>
-
     <div class="proj-grid">
-
-      <!-- Card 1: large – LED streetlights (Gurgaon) -->
-      <div class="proj lg reveal" data-filter="completed">
+      <!-- Card 1: Rajasthan ULB EPC -->
+      <div class="proj lg reveal">
         <div class="gridline"></div>
         <svg class="vis" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E5E7EB" stop-opacity=".5"/><stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/></radialGradient>
+            <radialGradient id="r1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E5E7EB" stop-opacity=".5"/><stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/></radialGradient>
           </defs>
-          <!-- skyline -->
           <path d="M0,380 L0,300 L60,300 L60,260 L120,260 L120,290 L180,290 L180,240 L240,240 L240,275 L300,275 L300,250 L360,250 L360,230 L420,230 L420,275 L480,275 L480,255 L540,255 L540,300 L600,300 L600,265 L660,265 L660,290 L720,290 L720,275 L800,275 L800,380 Z" stroke-width="1.4"/>
-          <g opacity=".5" stroke-width=".7">
-            <line x1="20" y1="320" x2="46" y2="320"/><line x1="20" y1="335" x2="46" y2="335"/><line x1="20" y1="350" x2="46" y2="350"/><line x1="20" y1="365" x2="46" y2="365"/>
-            <line x1="142" y1="270" x2="166" y2="270"/><line x1="142" y1="285" x2="166" y2="285"/><line x1="142" y1="300" x2="166" y2="300"/><line x1="142" y1="315" x2="166" y2="315"/><line x1="142" y1="330" x2="166" y2="330"/><line x1="142" y1="345" x2="166" y2="345"/><line x1="142" y1="360" x2="166" y2="360"/>
-            <line x1="262" y1="290" x2="286" y2="290"/><line x1="262" y1="305" x2="286" y2="305"/><line x1="262" y1="320" x2="286" y2="320"/><line x1="262" y1="335" x2="286" y2="335"/><line x1="262" y1="350" x2="286" y2="350"/>
-            <line x1="380" y1="245" x2="404" y2="245"/><line x1="380" y1="260" x2="404" y2="260"/><line x1="380" y1="275" x2="404" y2="275"/><line x1="380" y1="290" x2="404" y2="290"/><line x1="380" y1="305" x2="404" y2="305"/><line x1="380" y1="320" x2="404" y2="320"/><line x1="380" y1="335" x2="404" y2="335"/><line x1="380" y1="350" x2="404" y2="350"/>
-            <line x1="500" y1="270" x2="524" y2="270"/><line x1="500" y1="285" x2="524" y2="285"/><line x1="500" y1="300" x2="524" y2="300"/><line x1="500" y1="315" x2="524" y2="315"/><line x1="500" y1="330" x2="524" y2="330"/>
-            <line x1="618" y1="280" x2="642" y2="280"/><line x1="618" y1="295" x2="642" y2="295"/><line x1="618" y1="310" x2="642" y2="310"/><line x1="618" y1="325" x2="642" y2="325"/>
-            <line x1="740" y1="290" x2="764" y2="290"/><line x1="740" y1="305" x2="764" y2="305"/><line x1="740" y1="320" x2="764" y2="320"/>
-          </g>
-          <!-- ground / road -->
           <line x1="0" y1="380" x2="800" y2="380" stroke-width="1.6"/>
-          <g opacity=".4" stroke-width=".6"><line x1="0" y1="420" x2="800" y2="420"/><line x1="0" y1="450" x2="800" y2="450"/></g>
-          <!-- 3 lamp posts in foreground -->
-          <g>
-            <ellipse cx="180" cy="210" rx="22" ry="14" fill="url(#g1)" stroke="none"/>
-            <line x1="180" y1="225" x2="180" y2="380" stroke-width="1.6"/>
-            <path d="M173,210 L187,210 L185,200 L175,200 Z"/>
-            <path d="M170,200 L190,200 L188,194 L172,194 Z"/>
-          </g>
-          <g>
-            <ellipse cx="420" cy="200" rx="24" ry="16" fill="url(#g1)" stroke="none"/>
-            <line x1="420" y1="216" x2="420" y2="380" stroke-width="1.6"/>
-            <path d="M413,200 L427,200 L425,190 L415,190 Z"/>
-            <path d="M410,190 L430,190 L428,184 L412,184 Z"/>
-          </g>
-          <g>
-            <ellipse cx="660" cy="218" rx="22" ry="14" fill="url(#g1)" stroke="none"/>
-            <line x1="660" y1="232" x2="660" y2="380" stroke-width="1.6"/>
-            <path d="M653,218 L667,218 L665,208 L655,208 Z"/>
-            <path d="M650,208 L670,208 L668,202 L652,202 Z"/>
-          </g>
+          <g><ellipse cx="180" cy="210" rx="22" ry="14" fill="url(#r1)" stroke="none"/><line x1="180" y1="225" x2="180" y2="380" stroke-width="1.6"/><path d="M173,210 L187,210 L185,200 L175,200 Z"/></g>
+          <g><ellipse cx="420" cy="200" rx="24" ry="16" fill="url(#r1)" stroke="none"/><line x1="420" y1="216" x2="420" y2="380" stroke-width="1.6"/><path d="M413,200 L427,200 L425,190 L415,190 Z"/></g>
+          <g><ellipse cx="660" cy="218" rx="22" ry="14" fill="url(#r1)" stroke="none"/><line x1="660" y1="232" x2="660" y2="380" stroke-width="1.6"/><path d="M653,218 L667,218 L665,208 L655,208 Z"/></g>
         </svg>
         <div class="info">
-          <span class="tag">EPC · LED Retrofit · Completed</span>
-          <h3 class="serif">LED Street Lighting · Municipal Rollout</h3>
-          <span class="loc">Gurgaon · Haryana &nbsp;·&nbsp; Jan – Jul 2024</span>
+          <span class="tag">EPC · Lighting · Rajasthan</span>
+          <h3 class="serif">Rajasthan ULB · Lighting EPC Programme</h3>
+          <span class="loc">1 Lakh Streetlights &nbsp;·&nbsp; ₹100 cr &nbsp;·&nbsp; Principal EPC Contractor</span>
         </div>
       </div>
 
-      <!-- Card 2: CCMS panels, Faridabad -->
-      <div class="proj md reveal delay-1" data-filter="ongoing">
+      <!-- Card 2: Haryana CCMS -->
+      <div class="proj md reveal delay-1">
         <div class="gridline"></div>
         <svg class="vis" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
-          <!-- network mesh -->
           <g opacity=".7">
             <line x1="120" y1="100" x2="300" y2="180"/>
             <line x1="300" y1="180" x2="480" y2="100"/>
@@ -1450,7 +246,6 @@ a{color:inherit;text-decoration:none}
             <line x1="540" y1="200" x2="480" y2="100"/>
             <line x1="540" y1="200" x2="420" y2="280"/>
           </g>
-          <!-- nodes -->
           <g fill="#06153A" stroke="currentColor" stroke-width="1.4">
             <circle cx="120" cy="100" r="6"/>
             <circle cx="300" cy="180" r="9"/>
@@ -1460,294 +255,110 @@ a{color:inherit;text-decoration:none}
             <circle cx="60" cy="200" r="5"/>
             <circle cx="540" cy="200" r="5"/>
           </g>
-          <!-- center hub: signal rings -->
-          <g opacity=".5">
-            <circle cx="300" cy="180" r="22"/>
-            <circle cx="300" cy="180" r="38"/>
-          </g>
-          <!-- labels (subtle) -->
-          <g opacity=".4" stroke="none" fill="currentColor" font-family="Inter,sans-serif" font-size="9" letter-spacing="2">
-            <text x="60" y="186">NODE</text>
-            <text x="498" y="186">NODE</text>
-            <text x="282" y="220">CCMS</text>
-          </g>
+          <g opacity=".5"><circle cx="300" cy="180" r="22"/><circle cx="300" cy="180" r="38"/></g>
         </svg>
         <div class="info">
-          <span class="tag">CCMS · IoT · Ongoing 66%</span>
-          <h3 class="serif">CCMS Panels · Smart-Control Rollout</h3>
-          <span class="loc">Faridabad · Haryana &nbsp;·&nbsp; Nov 2024 – Nov 2025</span>
+          <span class="tag">Supply · CCMS · Haryana</span>
+          <h3 class="serif">Haryana ULB · CCMS Network</h3>
+          <span class="loc">8,000 Panels &nbsp;·&nbsp; ₹70 cr &nbsp;·&nbsp; Urban Local Bodies</span>
         </div>
       </div>
 
-      <!-- Card 3: Solar street lights, Jaipur -->
-      <div class="proj sm reveal" data-filter="completed">
+      <!-- Card 3: Haryana Lighting Supply -->
+      <div class="proj md reveal delay-2" style="grid-column:span 12;aspect-ratio:21/8">
         <div class="gridline"></div>
-        <svg class="vis" viewBox="0 0 500 400" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
+        <svg class="vis" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="g3a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E5E7EB" stop-opacity=".45"/><stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/></radialGradient>
+            <radialGradient id="r3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E5E7EB" stop-opacity=".4"/><stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/></radialGradient>
           </defs>
-          <!-- road in perspective -->
-          <path d="M210,400 L290,400 L260,200 L240,200 Z" stroke-width="1.4"/>
-          <line x1="250" y1="200" x2="250" y2="400" stroke-dasharray="6 8" opacity=".6"/>
-          <!-- horizon -->
-          <line x1="0" y1="200" x2="500" y2="200" stroke-width="1.4"/>
-          <!-- distant land -->
-          <path d="M0,200 L60,210 L110,200 L160,212 L200,202 L250,200 L300,205 L340,202 L400,213 L450,202 L500,210 L500,260 L0,260 Z" opacity=".25" fill="rgba(31,58,117,.4)" stroke="none"/>
-          <!-- lamps along road -->
-          <g>
-            <ellipse cx="120" cy="170" rx="14" ry="8" fill="url(#g3a)" stroke="none"/>
-            <line x1="120" y1="178" x2="160" y2="380" stroke-width="1.4"/>
-            <path d="M115,170 L125,170 L123,162 L117,162 Z"/>
-          </g>
-          <g>
-            <ellipse cx="180" cy="180" rx="11" ry="6" fill="url(#g3a)" stroke="none"/>
-            <line x1="180" y1="186" x2="208" y2="320" stroke-width="1"/>
-            <path d="M177,180 L183,180 L182,174 L178,174 Z"/>
-          </g>
-          <g>
-            <ellipse cx="380" cy="170" rx="14" ry="8" fill="url(#g3a)" stroke="none"/>
-            <line x1="380" y1="178" x2="340" y2="380" stroke-width="1.4"/>
-            <path d="M375,170 L385,170 L383,162 L377,162 Z"/>
-          </g>
-          <g>
-            <ellipse cx="320" cy="180" rx="11" ry="6" fill="url(#g3a)" stroke="none"/>
-            <line x1="320" y1="186" x2="292" y2="320" stroke-width="1"/>
-            <path d="M317,180 L323,180 L322,174 L318,174 Z"/>
-          </g>
+          <line x1="0" y1="320" x2="1200" y2="320" stroke-width="1.4"/>
+          <g opacity=".4" stroke-width=".6"><line x1="0" y1="350" x2="1200" y2="350"/></g>
+          <g><ellipse cx="120" cy="140" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="120" y1="152" x2="120" y2="320" stroke-width="1.4"/><path d="M114,140 L126,140 L124,130 L116,130 Z"/></g>
+          <g><ellipse cx="270" cy="135" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="270" y1="147" x2="270" y2="320" stroke-width="1.4"/><path d="M264,135 L276,135 L274,125 L266,125 Z"/></g>
+          <g><ellipse cx="420" cy="130" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="420" y1="142" x2="420" y2="320" stroke-width="1.4"/><path d="M414,130 L426,130 L424,120 L416,120 Z"/></g>
+          <g><ellipse cx="570" cy="135" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="570" y1="147" x2="570" y2="320" stroke-width="1.4"/><path d="M564,135 L576,135 L574,125 L566,125 Z"/></g>
+          <g><ellipse cx="720" cy="130" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="720" y1="142" x2="720" y2="320" stroke-width="1.4"/><path d="M714,130 L726,130 L724,120 L716,120 Z"/></g>
+          <g><ellipse cx="870" cy="135" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="870" y1="147" x2="870" y2="320" stroke-width="1.4"/><path d="M864,135 L876,135 L874,125 L866,125 Z"/></g>
+          <g><ellipse cx="1020" cy="130" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="1020" y1="142" x2="1020" y2="320" stroke-width="1.4"/><path d="M1014,130 L1026,130 L1024,120 L1016,120 Z"/></g>
+          <g><ellipse cx="1140" cy="135" rx="20" ry="12" fill="url(#r3)" stroke="none"/><line x1="1140" y1="147" x2="1140" y2="320" stroke-width="1.4"/><path d="M1134,135 L1146,135 L1144,125 L1136,125 Z"/></g>
         </svg>
         <div class="info">
-          <span class="tag">Solar · Renewable · Completed</span>
-          <h3 class="serif">Solar Street Lights</h3>
-          <span class="loc">Jaipur · Rajasthan &nbsp;·&nbsp; Mar – Sep 2024</span>
+          <span class="tag">Supply · Lighting · Haryana</span>
+          <h3 class="serif">Haryana ULB · Lighting Supply</h3>
+          <span class="loc">3 Lakh LED Streetlights &nbsp;·&nbsp; Urban Local Bodies</span>
         </div>
       </div>
-
-      <!-- Card 4: CCMS Jaipur (ongoing 72%) -->
-      <div class="proj sm reveal delay-1" data-filter="ongoing">
-        <div class="gridline"></div>
-        <svg class="vis" viewBox="0 0 500 400" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="g4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E5E7EB" stop-opacity=".4"/><stop offset="100%" stop-color="#E5E7EB" stop-opacity="0"/></radialGradient>
-          </defs>
-          <!-- houses -->
-          <g>
-            <path d="M40,330 L40,260 L70,235 L100,260 L100,330 Z"/>
-            <line x1="40" y1="260" x2="100" y2="260"/>
-            <rect x="58" y="285" width="14" height="20"/>
-            <rect x="80" y="280" width="10" height="10"/>
-          </g>
-          <g>
-            <path d="M130,330 L130,250 L170,225 L210,250 L210,330 Z"/>
-            <line x1="130" y1="250" x2="210" y2="250"/>
-            <rect x="155" y="275" width="14" height="22"/>
-            <rect x="180" y="270" width="12" height="12"/>
-          </g>
-          <g>
-            <path d="M240,330 L240,265 L275,240 L310,265 L310,330 Z"/>
-            <line x1="240" y1="265" x2="310" y2="265"/>
-            <rect x="262" y="290" width="14" height="20"/>
-            <rect x="285" y="285" width="12" height="10"/>
-          </g>
-          <g>
-            <path d="M340,330 L340,255 L380,230 L420,255 L420,330 Z"/>
-            <line x1="340" y1="255" x2="420" y2="255"/>
-            <rect x="365" y="280" width="14" height="22"/>
-            <rect x="390" y="276" width="12" height="12"/>
-          </g>
-          <!-- ground -->
-          <line x1="0" y1="330" x2="500" y2="330" stroke-width="1.4"/>
-          <!-- two lamps -->
-          <g>
-            <ellipse cx="225" cy="165" rx="22" ry="14" fill="url(#g4)" stroke="none"/>
-            <line x1="225" y1="180" x2="225" y2="330" stroke-width="1.4"/>
-            <path d="M218,165 L232,165 L230,156 L220,156 Z"/>
-            <path d="M215,156 L235,156 L233,150 L217,150 Z"/>
-          </g>
-          <g>
-            <ellipse cx="450" cy="190" rx="20" ry="12" fill="url(#g4)" stroke="none"/>
-            <line x1="450" y1="202" x2="450" y2="330" stroke-width="1.4"/>
-            <path d="M443,190 L457,190 L455,180 L445,180 Z"/>
-            <path d="M440,180 L460,180 L458,174 L442,174 Z"/>
-          </g>
-        </svg>
-        <div class="info">
-          <span class="tag">CCMS · IoT · Ongoing 72%</span>
-          <h3 class="serif">CCMS Panels · Tier-1 Network</h3>
-          <span class="loc">Jaipur · Rajasthan &nbsp;·&nbsp; Oct 2024 – Oct 2025</span>
-        </div>
-      </div>
-
-      <!-- Card 5: forward-look — solar/renewable next -->
-      <div class="proj sm reveal delay-2" data-filter="pipeline">
-        <div class="gridline"></div>
-        <svg class="vis" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
-          <!-- sensor pole -->
-          <line x1="100" y1="80" x2="100" y2="340" stroke-width="1.6"/>
-          <rect x="92" y="80" width="16" height="22"/>
-          <circle cx="100" cy="91" r="4" fill="#06153A"/>
-          <!-- waves to right -->
-          <g opacity=".7" stroke-dasharray="3 4">
-            <path d="M115,90 Q160,90 200,140"/>
-            <path d="M130,90 Q200,90 250,160"/>
-            <path d="M145,90 Q250,90 320,200"/>
-          </g>
-          <!-- second sensor -->
-          <line x1="380" y1="160" x2="380" y2="340" stroke-width="1.6"/>
-          <rect x="372" y="160" width="16" height="22"/>
-          <circle cx="380" cy="171" r="4" fill="#06153A"/>
-          <!-- nodes/data -->
-          <g opacity=".7">
-            <circle cx="200" cy="140" r="3" fill="#06153A" stroke="currentColor"/>
-            <circle cx="250" cy="160" r="3" fill="#06153A" stroke="currentColor"/>
-            <circle cx="320" cy="200" r="3" fill="#06153A" stroke="currentColor"/>
-          </g>
-          <!-- ground -->
-          <line x1="0" y1="340" x2="500" y2="340" stroke-width="1.4"/>
-          <!-- subtle data ticks bottom -->
-          <g opacity=".3" stroke-width=".7">
-            <line x1="40" y1="362" x2="40" y2="376"/><line x1="70" y1="358" x2="70" y2="376"/><line x1="100" y1="364" x2="100" y2="376"/><line x1="130" y1="356" x2="130" y2="376"/><line x1="160" y1="362" x2="160" y2="376"/><line x1="190" y1="354" x2="190" y2="376"/><line x1="220" y1="368" x2="220" y2="376"/><line x1="250" y1="358" x2="250" y2="376"/><line x1="280" y1="362" x2="280" y2="376"/><line x1="310" y1="354" x2="310" y2="376"/><line x1="340" y1="368" x2="340" y2="376"/><line x1="370" y1="358" x2="370" y2="376"/><line x1="400" y1="362" x2="400" y2="376"/><line x1="430" y1="354" x2="430" y2="376"/><line x1="460" y1="368" x2="460" y2="376"/>
-          </g>
-        </svg>
-        <div class="info">
-          <span class="tag">Renewable Energy · Pipeline</span>
-          <h3 class="serif">Solar Generation · In Development</h3>
-          <span class="loc">Northern India &nbsp;·&nbsp; 2026 onward</span>
-        </div>
-      </div>
-
     </div>
 
-    <div class="numbers">
-      <div class="num-cell reveal">
-        <div class="n">10<small>+</small></div>
-        <div class="l">Years operating</div>
-      </div>
-      <div class="num-cell reveal delay-1">
-        <div class="n">25<small>+</small></div>
-        <div class="l">Projects delivered</div>
-      </div>
-      <div class="num-cell reveal delay-2">
-        <div class="n">99.4<small>%</small></div>
-        <div class="l">Network uptime</div>
-      </div>
-      <div class="num-cell reveal delay-3">
-        <div class="n">2</div>
-        <div class="l">States · Haryana, Rajasthan</div>
-      </div>
+    <div style="text-align:right;margin-top:40px">
+      <a href="projects.html" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#6B5A3F;font-weight:500;display:inline-flex;align-items:center;gap:14px">See all projects <span class="arrow"></span></a>
     </div>
-    <p class="reveal" style="margin-top:24px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em">
-      Indicative metrics across the active EPC and O&amp;M portfolio. Project-level statistics available on request.
-    </p>
-
   </div>
 </section>
 
-<!-- =============== LEADERSHIP =============== -->
-<section class="section leadership" id="leadership">
+<!-- =============== LEADERSHIP TEASER (4 photos) =============== -->
+<section class="section leadership">
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="reveal"><span class="eyebrow">06 · Leadership</span></div>
-        <h2 class="reveal serif" style="margin-top:24px">A team of operators, <em class="italic">engineers and builders.</em></h2>
+        <div class="reveal"><span class="eyebrow">04 · Leadership</span></div>
+        <h2 class="reveal serif" style="margin-top:24px">Four operators. <em class="italic">One firm.</em></h2>
       </div>
       <p class="lede reveal delay-1">
-        Allina is led by a small group of engineers and operators with decades of combined experience in EPC, public
-        infrastructure and smart-network deployments.
+        Allina is led by four operators with combined experience across institutional relationships, engineering, EPC delivery and large-format project execution.
       </p>
     </div>
 
-    <div class="leader-grid">
-      <div class="leader reveal" data-initials="BSR">
+    <div class="leadership-teaser">
+      <a href="team.html" class="lt-card reveal" data-initials="HG">
         <div class="photo">
-          <img src="assets/bhawani-rathore.jpg" alt="Bhawani Singh Rathore — Chairman" onerror="this.style.display='none';this.closest('.leader').classList.add('no-img')">
+          <img src="assets/hariom-gupta.jpg" alt="Hariom Gupta — Founding Director" onerror="this.style.display='none';this.closest('.lt-card').classList.add('no-img')">
         </div>
-        <div class="leader-body">
-          <div>
-            <h3 class="serif">Bhawani Singh Rathore</h3>
-            <span class="role">Chairman</span>
-          </div>
-          <p>Leads Allina's strategic partnerships and stakeholder relationships across government, public-sector and industry. Decades of experience building trust with institutional and municipal clients — the foundation behind every contract Allina holds.</p>
-          <span class="credential">Strategic Partnerships</span>
+        <div class="meta">
+          <span class="name">Hariom Gupta</span>
+          <span class="role">Founding Director</span>
         </div>
-      </div>
+      </a>
+      <a href="team.html" class="lt-card reveal delay-1" data-initials="BSR">
+        <div class="photo">
+          <img src="assets/bhawani-rathore.jpg" alt="Bhawani Singh Rathore — Chairman" onerror="this.style.display='none';this.closest('.lt-card').classList.add('no-img')">
+        </div>
+        <div class="meta">
+          <span class="name">Bhawani Singh Rathore</span>
+          <span class="role">Chairman</span>
+        </div>
+      </a>
+      <a href="team.html" class="lt-card reveal delay-2" data-initials="NG">
+        <div class="photo">
+          <img src="assets/nilesh-gupta.jpg" alt="Nilesh Gupta — Director, Business Strategy" onerror="this.style.display='none';this.closest('.lt-card').classList.add('no-img')">
+        </div>
+        <div class="meta">
+          <span class="name">Nilesh Gupta</span>
+          <span class="role">Director · Business Strategy</span>
+        </div>
+      </a>
+      <a href="team.html" class="lt-card reveal delay-3" data-initials="RG">
+        <div class="photo">
+          <img src="assets/ritik-gupta.jpg" alt="Ritik Gupta — Director, Business Operations" onerror="this.style.display='none';this.closest('.lt-card').classList.add('no-img')">
+        </div>
+        <div class="meta">
+          <span class="name">Ritik Gupta</span>
+          <span class="role">Director · Business Operations</span>
+        </div>
+      </a>
+    </div>
 
-      <div class="leader reveal delay-1" data-initials="NG">
-        <div class="photo">
-          <img src="assets/nilesh-gupta.jpg" alt="Nilesh Gupta — Director, Business Strategy" onerror="this.style.display='none';this.closest('.leader').classList.add('no-img')">
-        </div>
-        <div class="leader-body">
-          <div>
-            <h3 class="serif">Nilesh Gupta</h3>
-            <span class="role">Director &nbsp;·&nbsp; Business Strategy</span>
-          </div>
-          <p>Drives the company's strategic direction, business development and growth into adjacent verticals — bringing engineering discipline and analytical rigour to Allina's expansion across EPC, smart-lighting and renewable energy.</p>
-          <span class="credential">B.Tech, Mechanical Engineering · IIT Delhi</span>
-        </div>
-      </div>
-
-      <div class="leader reveal delay-2" data-initials="RG">
-        <div class="photo">
-          <img src="assets/ritik-gupta.jpg" alt="Ritik Gupta — Director, Business Operations" onerror="this.style.display='none';this.closest('.leader').classList.add('no-img')">
-        </div>
-        <div class="leader-body">
-          <div>
-            <h3 class="serif">Ritik Gupta</h3>
-            <span class="role">Director &nbsp;·&nbsp; Business Operations</span>
-          </div>
-          <p>Heads project execution and operations across Haryana and Rajasthan — managing field teams, vendor networks and the day-to-day delivery of every Allina contract from blueprint through commissioning to long-term O&amp;M.</p>
-          <span class="credential">MBA · IIM Calcutta</span>
-        </div>
-      </div>
+    <div style="text-align:right;margin-top:40px">
+      <a href="team.html" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--platinum);font-weight:500;display:inline-flex;align-items:center;gap:14px">Meet the team <span class="arrow"></span></a>
     </div>
   </div>
 </section>
 
-<!-- =============== CONTACT =============== -->
-<section class="section contact" id="contact">
+<!-- =============== CTA STRIP =============== -->
+<section class="cta-strip">
   <div class="container">
-    <div class="contact-inner">
-      <div>
-        <div class="reveal"><span class="eyebrow">07 · Get in Touch</span></div>
-        <h2 class="reveal serif" style="margin-top:28px">Let's build something <em>that lasts.</em></h2>
-        <p class="reveal delay-1" style="max-width:42ch">
-          For new projects, public-sector partnerships, supplier enquiries or media — please reach out directly. A
-          member of the leadership team will respond within two working days.
-        </p>
-
-        <div class="contact-info">
-          <div class="contact-row reveal">
-            <span class="k">Email</span>
-            <span class="v"><a href="mailto:info@allina.in">info@allina.in</a></span>
-          </div>
-          <div class="contact-row reveal delay-1">
-            <span class="k">Registered Office</span>
-            <span class="v">Allina Luminaries Limited<br>K, Hauz Khas Enclave &nbsp;·&nbsp; New Delhi</span>
-          </div>
-          <div class="contact-row reveal delay-2">
-            <span class="k">Hours</span>
-            <span class="v">Mon — Sat &nbsp;·&nbsp; 09:00 – 18:30 IST</span>
-          </div>
-        </div>
-      </div>
-
-      <form class="form reveal delay-1" action="mailto:info@allina.in" method="post" enctype="text/plain" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you · We’ll be in touch';this.reset();">
-        <label>Name <input name="name" type="text" placeholder="Your full name" required></label>
-        <label>Work Email <input name="email" type="email" placeholder="name@company.com" required></label>
-        <label>Company / Organisation <input name="company" type="text" placeholder="Your organisation" required></label>
-        <label>Enquiry
-          <select name="enquiry">
-            <option>EPC project enquiry</option>
-            <option>Smart-lighting / CCMS</option>
-            <option>Public-sector partnership</option>
-            <option>Supplier / vendor</option>
-            <option>Media &amp; press</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Message <textarea name="message" placeholder="Tell us a little about your project or enquiry…"></textarea></label>
-        <button type="submit">Send Enquiry <span class="arrow"></span></button>
-      </form>
-    </div>
+    <h3 class="reveal serif">Interested in exploring synergies? <em class="italic">Let's talk.</em></h3>
+    <a href="contact.html" class="btn-primary reveal delay-1">Get in touch <span class="arrow"></span></a>
   </div>
 </section>
 
@@ -1764,137 +375,45 @@ a{color:inherit;text-decoration:none}
           </span>
           <span class="name">ALLINA</span>
         </div>
-        <p>Engineering, procurement and construction for the smart networks that power modern India. Illuminating progress · empowering growth.</p>
+        <p>Lighting and solar EPC for India's public bodies. Illuminating progress · empowering growth.</p>
         <p style="margin-top:8px;font-size:12px;color:var(--text-muted-on-dark);letter-spacing:.02em">
           <strong style="color:var(--platinum-bright);font-weight:500">Allina Luminaries Limited</strong><br>
-          K, Hauz Khas Enclave &nbsp;·&nbsp; New Delhi<br>
-          CIN: [to be filled]
+          K9, Hauz Khas Enclave &nbsp;·&nbsp; New Delhi
         </p>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#values">Our Values</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#work">Track Record</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="projects.html">Projects</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Capabilities</h4>
         <ul>
-          <li><a href="#services">EPC Services</a></li>
-          <li><a href="#services">Smart Streetlighting</a></li>
-          <li><a href="#services">IoT &amp; CCMS</a></li>
-          <li><a href="#services">GIS &amp; O&amp;M</a></li>
+          <li><a href="capabilities.html">Lighting</a></li>
+          <li><a href="capabilities.html">EPC</a></li>
+          <li><a href="capabilities.html">Operations &amp; Maintenance</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Connect</h4>
         <ul>
-          <li><a href="mailto:info@allina.in">info@allina.in</a></li>
+          <li><a href="mailto:info@alina.in">info@alina.in</a></li>
           <li><a href="#">LinkedIn</a></li>
-          <li><a href="#sustainability">Sustainability</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Allina Luminaries Limited · All rights reserved.</span>
-      <span><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Code of Conduct</a></span>
+      <span><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a></span>
     </div>
   </div>
 </footer>
 
-<script>
-/* nav scroll state */
-const nav = document.getElementById('nav');
-const onScroll = () => {
-  if (window.scrollY > 60) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
-};
-document.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* mobile menu */
-document.getElementById('menuToggle').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('open');
-});
-document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
-  document.getElementById('navLinks').classList.remove('open');
-}));
-
-/* reveal on scroll */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* project filter chips */
-const projFilters = document.querySelectorAll('.proj-filter .chip');
-const projCards = document.querySelectorAll('.proj-grid .proj');
-projFilters.forEach(btn => {
-  btn.addEventListener('click', () => {
-    projFilters.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected','true');
-    const f = btn.dataset.filter;
-    projCards.forEach(c => {
-      if (f === 'all' || c.dataset.filter === f) c.classList.remove('hidden');
-      else c.classList.add('hidden');
-    });
-  });
-});
-
-/* metrics group tabs */
-const groupTabs = document.querySelectorAll('.group-tab');
-const groupPanels = document.querySelectorAll('.metrics-group');
-groupTabs.forEach(t => {
-  t.addEventListener('click', () => {
-    groupTabs.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-    t.classList.add('active');
-    t.setAttribute('aria-selected','true');
-    const g = t.dataset.group;
-    groupPanels.forEach(p => p.classList.toggle('active', p.id === 'met-' + g));
-  });
-});
-
-/* animated metric counters */
-const counters = document.querySelectorAll('[data-count]');
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    const target = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const dur = 1800;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = target * eased;
-      el.textContent = (target % 1 === 0 ? Math.round(val) : val.toFixed(1)) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    counterObserver.unobserve(el);
-  });
-}, { threshold: 0.4 });
-counters.forEach(c => counterObserver.observe(c));
-
-/* case studies slider auto-rotate */
-const csSlides = document.querySelectorAll('.cs-slide');
-const csDots = document.querySelectorAll('.cs-dot');
-let csIdx = 0;
-function csShow(i){
-  csSlides.forEach((s, idx) => s.classList.toggle('active', idx === i));
-  csDots.forEach((d, idx) => d.classList.toggle('active', idx === i));
-}
-if (csSlides.length){
-  csShow(0);
-  setInterval(() => { csIdx = (csIdx + 1) % csSlides.length; csShow(csIdx); }, 4200);
-  csDots.forEach((d, i) => d.addEventListener('click', () => { csIdx = i; csShow(i); }));
-}
-</script>
-
+<script src="assets/script.js"></script>
 </body>
 </html>
