@@ -29,12 +29,14 @@
 /* Quiet and large: flat deep green and champagne, one headline style, one label style, gold only for hairlines and the button. */
 /* type scale: headline > section heading > figure > programme value > item title > name/detail > body > label */
 :root{--t1:clamp(42px,5.4vw,80px);--t2:clamp(34px,4vw,56px);--t3:clamp(29px,3.2vw,44px);--t4:clamp(25px,2.6vw,36px);--t5:clamp(21px,2vw,28px);--t6:clamp(18px,1.6vw,22px);--t7:17px;--t8:15px;color-scheme:light;--deep:#06302A;--green:#0B3F37;--gold:#D6A254;--champ:#EEE6D8;--cream:#F0EDE2;--ink:#0B1C18;--body:#4C5C56;--hd:rgba(240,237,226,.16);--hl:rgba(11,28,24,.14);--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Lato',Calibri,'Helvetica Neue',Arial,sans-serif}
+/* large monitors: type grows with the window instead of stopping at laptop size */
+@media(min-width:1600px){:root{--t1:clamp(80px,4.9vw,136px);--t2:clamp(56px,3.3vw,92px);--t3:clamp(44px,2.6vw,72px);--t4:clamp(36px,2.1vw,58px);--t5:clamp(28px,1.6vw,44px);--t6:clamp(22px,1.25vw,34px);--t7:clamp(17px,.95vw,26px);--t8:clamp(15px,.8vw,22px)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--champ);color:var(--ink);font:400 var(--t7)/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em;line-height:1.08}
 p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.wrap{max-width:max(1240px,min(74vw,2000px));margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 .label{font:400 var(--t8)/1.5 var(--sans);letter-spacing:.01em}
 .dk{background:var(--deep);color:var(--cream)}.dk .label{color:rgba(240,237,226,.68)}
 .lt{background:var(--champ)}.lt .label{color:var(--body)}
@@ -82,8 +84,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </header>
 
 <style>
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(130px,17vh,190px) 0 0;background:var(--deep)}
+.hero{min-height:min(100svh,75vw);display:flex;flex-direction:column;padding:clamp(110px,12vh,150px) 0 0;background:var(--deep)}
 .hero .wrap{width:100%}
+.hero .wrap:first-child{flex:1;display:grid;align-content:center}  /* headline sits midway between menu and figures */
 .hero .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
 .card{display:flex;flex-direction:column;align-items:center;justify-self:center}
 .card .lk{width:clamp(130px,12vw,180px);height:auto;overflow:visible}
@@ -108,12 +111,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 28px;margin-top:48px;background:var(--gold);color:var(--deep);font:700 var(--t8)/1 var(--sans);letter-spacing:.03em;transition:background .25s}
 .btn:hover{background:#e2b46a}
 .btn::after{content:'→';font-weight:400;font-size:17px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,8vh,104px);border-top:1px solid var(--hd)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,7vh,96px);border-top:1px solid var(--hd)}
 .fig{padding:34px 24px 44px 0}
 .fig+.fig{padding-left:clamp(16px,2.4vw,36px);border-left:1px solid var(--hd)}
 .fig .n{font:400 var(--t3)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .fig .label{margin-top:14px}
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){padding-left:0;border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--hd)}}
+@media(min-width:1600px){
+ .hero .sub{font-size:clamp(21px,1.25vw,34px);max-width:32em}
+ .card .lk{width:clamp(200px,13vw,360px)}.card .tg{width:clamp(270px,16.5vw,460px);margin-top:clamp(32px,2vw,56px)}
+ .btn{min-height:clamp(52px,3vw,80px);padding:0 clamp(28px,1.6vw,44px);margin-top:clamp(48px,2.6vw,72px)}
+ .nav ul{gap:clamp(40px,2.2vw,60px)}
+ .fig{padding-top:clamp(34px,2vw,52px);padding-bottom:clamp(44px,2.4vw,64px)}
+ .nav .wrap{height:clamp(84px,4.6vw,120px)}.nav .brand .m{height:clamp(34px,1.9vw,50px)}.nav .brand .w{height:clamp(13px,.73vw,19px)}
+}
 </style>
 <section class="hero dk" id="top">
  <div class="wrap">
