@@ -1,0 +1,51 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/capabilities",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/sectors",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#programmes",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
